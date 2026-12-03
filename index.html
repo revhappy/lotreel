@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LotReel — Automated video ads for used-car dealers</title>
+  <meta name="description" content="Every used car on your lot gets its own video ad, automatically. Built from the photos and specs you already list. Ready for Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube.">
+  <meta name="theme-color" content="#0b0d12">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0b0d12;
+      --bg-elev: #11141b;
+      --bg-card: #161a23;
+      --bg-card-hover: #1b2030;
+      --line: rgba(255,255,255,0.08);
+      --line-strong: rgba(255,255,255,0.14);
+      --text: #f3f5f8;
+      --muted: #9aa3b2;
+      --dim: #7a8494;
+      --blue: #0b5cad;
+      --blue-deep: #084a8c;
+      --accent: #4aa3f0;
+      --accent-soft: rgba(11, 92, 173, 0.22);
+      --radius: 14px;
+      --shadow: 0 18px 50px rgba(0,0,0,0.35);
+      --font: "Inter", system-ui, -apple-system, sans-serif;
+      --display: "Poppins", "Inter", system-ui, sans-serif;
+      --max: 1120px;
+      --pad: clamp(1.25rem, 4vw, 2rem);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    html, body { background: var(--bg); color: var(--text); }
+    body {
+      font-family: var(--font);
+      font-size: 17px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+    img, video, iframe { max-width: 100%; display: block; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+    .skip {
+      position: absolute; left: -999px; top: 0;
+      background: var(--blue); color: #fff; padding: 0.5rem 0.8rem; z-index: 100;
+    }
+    .skip:focus { left: 1rem; top: 1rem; }
+
+    .wrap {
+      width: min(var(--max), calc(100% - 2 * var(--pad)));
+      margin-inline: auto;
+    }
+
+    /* Header */
+    .site-header {
+      position: sticky; top: 0; z-index: 40;
+      background: rgba(11, 13, 18, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .site-header .wrap {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px; gap: 1rem;
+    }
+    .brand {
+      font-family: var(--display); font-weight: 700; font-size: 1.15rem;
+      color: #fff; letter-spacing: 0.2px; display: flex; align-items: center; gap: 0.55rem;
+      text-decoration: none;
+    }
+    .brand:hover { text-decoration: none; color: #fff; }
+    .brand-mark {
+      width: 28px; height: 28px; border-radius: 7px; background: var(--blue);
+      display: grid; place-items: center; flex: none;
+    }
+    .brand-mark svg { width: 16px; height: 16px; display: block; }
+    nav { display: flex; align-items: center; gap: 0.25rem 1.1rem; }
+    nav a { color: var(--muted); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
+    nav a:hover { color: var(--text); }
+    nav .btn { margin-left: 0.35rem; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      gap: 0.4rem;
+      background: var(--blue); color: #fff;
+      font-weight: 600; font-size: 0.95rem;
+      padding: 0.7rem 1.15rem; border-radius: 999px;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
+    }
+    .btn:hover { background: var(--blue-deep); text-decoration: none; color: #fff; }
+    .btn-ghost {
+      background: transparent; color: var(--text);
+      border-color: var(--line-strong);
+    }
+    .btn-ghost:hover { background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255,255,255,0.28); }
+    .btn-lg { padding: 0.9rem 1.4rem; font-size: 1rem; }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 3.4rem 0 3.2rem;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: "";
+      position: absolute; inset: -20% 10% auto -20%;
+      height: 520px; width: 720px;
+      background: radial-gradient(closest-side, rgba(11,92,173,0.28), transparent 70%);
+      pointer-events: none;
+    }
+    .hero::after {
+      content: "";
+      position: absolute; top: -10%; right: -15%;
+      height: 480px; width: 520px;
+      background: radial-gradient(closest-side, rgba(74,163,240,0.1), transparent 70%);
+      pointer-events: none;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 1.4px;
+      text-transform: uppercase; color: var(--accent);
+      margin-bottom: 0.9rem;
+    }
+    h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
+    .hero-grid { display: grid; gap: 2.4rem; align-items: center; }
+    @media (min-width: 900px) {
+      .hero-grid { grid-template-columns: 1.15fr 0.8fr; gap: 3rem; }
+    }
+    .hero-phone {
+      display: none;
+      text-decoration: none;
+      color: inherit;
+    }
+    .hero-phone:hover { text-decoration: none; }
+    @media (min-width: 900px) {
+      .hero-phone {
+        display: block;
+        width: min(280px, 100%);
+        margin: 0 auto;
+        padding: 10px;
+        background: #161922;
+        border: 1px solid var(--line-strong);
+        border-radius: 28px;
+        box-shadow: var(--shadow), 0 0 80px rgba(11, 92, 173, 0.18);
+      }
+      .hero-phone img {
+        width: 100%;
+        aspect-ratio: 9 / 16;
+        object-fit: cover;
+        border-radius: 18px;
+      }
+    }
+    h1 {
+      font-size: clamp(2.05rem, 5.2vw, 3.55rem);
+      max-width: 18ch;
+      margin-bottom: 1rem;
+    }
+    .lede {
+      font-size: clamp(1.05rem, 2vw, 1.22rem);
+      color: var(--muted); max-width: 38rem;
+      margin-bottom: 1.7rem;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+
+    section { padding: 3.4rem 0; }
+    .section-head { margin-bottom: 2rem; max-width: 38rem; }
+    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2rem); margin: 0.2rem 0 0.55rem; }
+    .section-head p { color: var(--muted); }
+    .section-head .eyebrow { color: var(--accent); }
+
+    /* How it works */
+    .how { background: var(--bg-elev); border-block: 1px solid var(--line); }
+    .steps {
+      display: grid; gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    .step {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.35rem 1.3rem 1.4rem;
+    }
+    .num {
+      width: 32px; height: 32px; border-radius: 50%;
+      background: #fff; color: #0f1724;
+      font-family: var(--display); font-weight: 700; font-size: 0.95rem;
+      display: grid; place-items: center; margin-bottom: 0.85rem;
+    }
+    .step h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.4rem; }
+    .step p { color: var(--muted); font-size: 0.98rem; }
+
+    /* Samples */
+    .samples-portrait, .samples-landscape {
+      display: grid; gap: 1.25rem;
+    }
+    .samples-portrait { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto 1.6rem; }
+    .samples-landscape { grid-template-columns: 1fr; }
+    .sample figcaption {
+      margin-top: 0.7rem;
+      font-size: 0.92rem; font-weight: 600; color: var(--text);
+    }
+    .sample figcaption span {
+      display: block; font-weight: 400; color: var(--dim); font-size: 0.8rem; margin-top: 0.15rem;
+    }
+    .sample__media {
+      position: relative;
+      background: #000;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      border: 1px solid var(--line-strong);
+    }
+    .sample--portrait .sample__media { aspect-ratio: 9 / 16; }
+    .sample--landscape .sample__media { aspect-ratio: 16 / 9; }
+    .sample__media video,
+    .sample__media iframe {
+      width: 100%; height: 100%;
+      object-fit: contain;
+      border: 0;
+      background: #000;
+    }
+    .disclaimer {
+      margin-top: 1.4rem;
+      font-size: 0.85rem;
+      color: var(--dim);
+      max-width: 40rem;
+    }
+
+    /* Included */
+    .features {
+      display: grid; gap: 0.85rem;
+      grid-template-columns: 1fr;
+    }
+    .feature {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.1rem 1.15rem 1.15rem;
+    }
+    .feature h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.3rem; }
+    .feature p { color: var(--muted); font-size: 0.94rem; }
+    .icon {
+      width: 34px; height: 34px; border-radius: 9px;
+      background: var(--accent-soft); color: var(--accent);
+      display: grid; place-items: center; margin-bottom: 0.7rem;
+    }
+    .icon svg { width: 18px; height: 18px; display: block; }
+
+    /* Pricing */
+    .pricing { background: var(--bg-elev); border-block: 1px solid var(--line); }
+    .tiers {
+      display: grid; gap: 1rem;
+      grid-template-columns: 1fr;
+    }
+    .tier {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 1.4rem 1.3rem 1.35rem;
+      display: flex; flex-direction: column;
+    }
+    .tier.featured {
+      border: 2px solid var(--blue);
+      background: linear-gradient(180deg, #132033 0%, var(--bg-card) 50%);
+      position: relative;
+    }
+    .badge {
+      display: inline-block;
+      align-self: flex-start;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.8px;
+      text-transform: uppercase; color: #fff;
+      background: var(--blue);
+      border-radius: 999px; padding: 0.2rem 0.55rem;
+      margin-bottom: 0.55rem;
+    }
+    .tier h3 { font-size: 1.2rem; font-weight: 600; }
+    .price {
+      font-family: var(--display); font-weight: 700;
+      font-size: 2.3rem; letter-spacing: -0.03em;
+      margin: 0.25rem 0 0.15rem; line-height: 1.1;
+    }
+    .price span, .price .from {
+      font-size: 0.95rem; font-weight: 500; color: var(--dim);
+      letter-spacing: 0;
+    }
+    .lim { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-bottom: 0.85rem; }
+    .tier ul { list-style: none; margin-top: 0.2rem; }
+    .tier li {
+      position: relative; padding-left: 1.15rem;
+      color: var(--muted); font-size: 0.94rem;
+      margin-bottom: 0.4rem;
+    }
+    .tier li::before {
+      content: "";
+      position: absolute; left: 2px; top: 0.48em;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent);
+    }
+    .fine {
+      margin-top: 1.3rem;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .promise {
+      margin-top: 1.4rem;
+      background: #0f1724;
+      border: 1px solid var(--line-strong);
+      border-radius: 14px;
+      padding: 1.15rem 1.25rem;
+    }
+    .promise strong { font-family: var(--display); font-size: 1.15rem; display: block; margin-bottom: 0.3rem; }
+    .promise p { color: var(--muted); font-size: 0.95rem; }
+
+    /* Contact */
+    .contact-panel {
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      padding: 1.7rem 1.4rem;
+    }
+    .contact-panel h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin-bottom: 0.55rem; }
+    .contact-panel .lede { margin-bottom: 1.2rem; font-size: 1.02rem; }
+    .contact-links { display: flex; flex-wrap: wrap; gap: 0.7rem 1.5rem; align-items: center; }
+    .placeholder { color: var(--dim); font-style: normal; }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.4rem 0 2rem;
+      color: var(--dim);
+      font-size: 0.9rem;
+    }
+    footer .wrap { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; justify-content: space-between; }
+    footer a { color: var(--muted); }
+    footer .brand-mini { color: var(--text); font-weight: 600; }
+
+    @media (min-width: 640px) {
+      .samples-portrait { grid-template-columns: 1fr 1fr; max-width: 680px; }
+    }
+    @media (min-width: 720px) {
+      .hero { padding: 5rem 0 4.2rem; }
+      .steps { grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
+      .samples-landscape { grid-template-columns: 1fr 1fr; }
+      .features { grid-template-columns: 1fr 1fr; }
+      .tiers { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+      .contact-panel { padding: 2.2rem 2.2rem; }
+    }
+    @media (min-width: 960px) {
+      .features { grid-template-columns: repeat(3, 1fr); }
+      .feature--wide {
+        grid-column: 1 / -1;
+        display: flex;
+        align-items: flex-start;
+        gap: 1.1rem;
+      }
+      .feature--wide .icon { margin-bottom: 0; }
+      .feature--wide .feature-copy { flex: 1; min-width: 0; }
+      .feature--wide h3 { margin-top: 0.15rem; }
+    }
+    @media (max-width: 520px) {
+      nav .nav-hide { display: none; }
+      .samples-portrait { gap: 0.75rem; }
+      body { font-size: 16px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="#">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 16 16" fill="none"><path d="M5.3 3.2 12.7 8 5.3 12.8V3.2Z" fill="#fff"/></svg>
+        </span>
+        LotReel
+      </a>
+      <nav aria-label="Primary">
+        <a class="nav-hide" href="#samples">Samples</a>
+        <a class="nav-hide" href="#pricing">Pricing</a>
+        <a class="btn" href="#contact">Book a call</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <p class="eyebrow">Automated video ads for used-car dealers</p>
+          <h1>Every used car on your lot gets its own video ad. Automatically.</h1>
+          <p class="lede">Built from the photos and specs you already list. Ready for Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube.</p>
+          <div class="hero-actions">
+            <a class="btn btn-lg" href="#contact">Book a call</a>
+            <a class="btn btn-ghost btn-lg" href="#samples">Watch sample ads</a>
+          </div>
+        </div>
+        <a class="hero-phone" href="#samples">
+          <img src="media/cx5-9x16.jpg" alt="Sample 9:16 video ad of a 2025 Mazda CX-5. Sample ad with a fictional listing.">
+        </a>
+      </div>
+    </section>
+
+    <section class="how" id="how">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">How it works</p>
+          <h2>Three steps. No filming.</h2>
+        </div>
+        <div class="steps">
+          <article class="step">
+            <div class="num">1</div>
+            <h3>We watch your site</h3>
+            <p>Point us to your inventory feed or website. When a new car is listed, we see it. No filming, and no new app for your team.</p>
+          </article>
+          <article class="step">
+            <div class="num">2</div>
+            <h3>We make the video</h3>
+            <p>Script, on-screen specs, captions, and a pro voiceover, in both 9:16 and 16:9. You approve the look before anything goes out.</p>
+          </article>
+          <article class="step">
+            <div class="num">3</div>
+            <h3>You post it</h3>
+            <p>Share to Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and the price on the video stays in sync with the lot.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="samples">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Sample ads</p>
+          <h2>See the format</h2>
+          <p>Each ad is about 40 seconds, with a voiceover, captions, and on-screen specs. Vertical for social, horizontal for your website.</p>
+        </div>
+
+        <div class="samples-portrait">
+          <!-- Sample: 2025 Mazda CX-5 (Eric, male voice). Self-hosted mp4 is the default. -->
+          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+          <figure class="sample sample--portrait" data-youtube-id="">
+            <div class="sample__media">
+              <video controls playsinline preload="metadata" poster="media/cx5-9x16.jpg" src="media/cx5-9x16.mp4">
+                Your browser doesn’t play this video. <a href="media/cx5-9x16.mp4">Download the 2025 Mazda CX-5 sample</a>.
+              </video>
+            </div>
+            <figcaption>Sample: 2025 Mazda CX-5<span>9:16 · Eric voice · Sample ad with a fictional listing</span></figcaption>
+          </figure>
+
+          <!-- Sample: 2021 Tesla Model Y (Jessica, female voice). -->
+          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+          <figure class="sample sample--portrait" data-youtube-id="">
+            <div class="sample__media">
+              <video controls playsinline preload="metadata" poster="media/modely-9x16.jpg" src="media/modely-9x16.mp4">
+                Your browser doesn’t play this video. <a href="media/modely-9x16.mp4">Download the 2021 Tesla Model Y sample</a>.
+              </video>
+            </div>
+            <figcaption>Sample: 2021 Tesla Model Y<span>9:16 · Jessica voice · Sample ad with a fictional listing</span></figcaption>
+          </figure>
+        </div>
+
+        <div class="samples-landscape">
+          <!-- Sample: 2025 Mazda CX-5 (Eric, male voice), 16:9. -->
+          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+          <figure class="sample sample--landscape" data-youtube-id="">
+            <div class="sample__media">
+              <video controls playsinline preload="metadata" poster="media/cx5-16x9.jpg" src="media/cx5-16x9.mp4">
+                Your browser doesn’t play this video. <a href="media/cx5-16x9.mp4">Download the 2025 Mazda CX-5 sample</a>.
+              </video>
+            </div>
+            <figcaption>Sample: 2025 Mazda CX-5<span>16:9 · Eric voice · Sample ad with a fictional listing</span></figcaption>
+          </figure>
+
+          <!-- Sample: 2021 Tesla Model Y (Jessica, female voice), 16:9. -->
+          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+          <figure class="sample sample--landscape" data-youtube-id="">
+            <div class="sample__media">
+              <video controls playsinline preload="metadata" poster="media/modely-16x9.jpg" src="media/modely-16x9.mp4">
+                Your browser doesn’t play this video. <a href="media/modely-16x9.mp4">Download the 2021 Tesla Model Y sample</a>.
+              </video>
+            </div>
+            <figcaption>Sample: 2021 Tesla Model Y<span>16:9 · Jessica voice · Sample ad with a fictional listing</span></figcaption>
+          </figure>
+        </div>
+
+        <p class="disclaimer">Sample ads with fictional listings, shown to demonstrate the format, including both a male and a female voiceover.</p>
+      </div>
+    </section>
+
+    <section id="included">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">What’s included</p>
+          <h2>A finished ad for every car, not a template you have to finish</h2>
+        </div>
+        <div class="features">
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h10M5 18h12"/></svg></div>
+            <h3>Script from the listing</h3>
+            <p>We write a short, natural script from the car’s real photos and specs. No stock lines about features the listing doesn’t have.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v10H4z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></div>
+            <h3>Pro voiceover</h3>
+            <p>A natural-sounding AI voiceover that reads the car’s actual specs. We alternate male and female voices across a dealer’s inventory.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 14l3-4 3 3 4-6 3 7"/></svg></div>
+            <h3>On-screen specs</h3>
+            <p>Price, mileage, and the key features stay on screen so shoppers can take it in at a glance.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M8 17V7h8v10"/><path d="M8 11h8"/></svg></div>
+            <h3>Captions, word by word</h3>
+            <p>Timed captions so the ad still works with the sound off, on Reels, TikTok, Shorts, and Marketplace.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
+            <h3>Both sizes, every car</h3>
+            <p>Vertical 9:16 for social and Marketplace, plus 16:9 for your website and YouTube. Your dealership name, phone, and location are on every video.</p>
+          </article>
+          <article class="feature">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l3 2"/><circle cx="12" cy="12" r="8"/></svg></div>
+            <h3>New listings and price changes</h3>
+            <p>We watch your site for new cars and, on Pro and Group, re-render an ad when the price changes so it still matches the lot.</p>
+          </article>
+          <article class="feature feature--wide">
+            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4H7zM6 8h12v12H6z"/><path d="M9 12h6M9 16h4"/></svg></div>
+            <div class="feature-copy">
+            <h3>California CARS Act–ready</h3>
+            <p>Pricing follows the most complete price the dealer states. When a total or purchase price isn’t listed, the ad adds “plus tax, registration &amp; fees.” The end card always shows the VIN and stock number.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="pricing" id="pricing">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="eyebrow">Simple monthly pricing</p>
+          <h2>Pick a plan that fits the lot</h2>
+        </div>
+        <div class="tiers">
+          <article class="tier">
+            <h3>Starter</h3>
+            <div class="price">$299<span> /month</span></div>
+            <div class="lim">Up to 50 cars with live ads</div>
+            <ul>
+              <li>Vertical 9:16 and horizontal 16:9</li>
+              <li>Voiceover, captions, on-screen price, miles and features</li>
+              <li>New listings added automatically</li>
+            </ul>
+          </article>
+          <article class="tier featured">
+            <div class="badge">Most popular</div>
+            <h3>Pro</h3>
+            <div class="price">$599<span> /month</span></div>
+            <div class="lim">Up to 150 cars with live ads</div>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Automatic re-renders when prices change</li>
+              <li>Built for stores that turn inventory weekly</li>
+            </ul>
+          </article>
+          <article class="tier">
+            <h3>Group</h3>
+            <div class="price"><span class="from">from </span>$999<span> /mo per rooftop</span></div>
+            <div class="lim">Used inventory across rooftops</div>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Multiple rooftops, each with its own branding</li>
+              <li>Pricing for larger groups on request</li>
+            </ul>
+          </article>
+        </div>
+        <p class="fine">Month-to-month. No contract. Setup fee waived for early dealers. Cancel any time.</p>
+        <div class="promise">
+          <strong>You see the ads first.</strong>
+          <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. Same price every month, from day one.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="wrap">
+        <div class="contact-panel">
+          <p class="eyebrow">Get started</p>
+          <h2>Book a call and we’ll show you ads of your cars</h2>
+          <p class="lede">Tell us about the lot. We’ll walk through the sample format, the plan that fits, and how monitoring works once you’re on board.</p>
+          <div class="contact-links">
+            <!-- PLACEHOLDERS: replace [Email] and [Phone] once the business email and Google Voice number are ready. -->
+            <a class="btn btn-lg" href="mailto:[Email]">Email [Email]</a>
+            <a class="btn btn-ghost btn-lg" href="tel:[Phone]">Call [Phone]</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <div><span class="brand-mini">© LotReel</span> · Aliso Viejo, CA</div>
+      <div><a href="https://lotreel.co">lotreel.co</a></div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      document.querySelectorAll("[data-youtube-id]").forEach(function (el) {
+        var id = (el.getAttribute("data-youtube-id") || "").trim();
+        if (!id) return;
+        var frame = el.querySelector(".sample__media");
+        if (!frame) return;
+        var cap = el.querySelector("figcaption");
+        var title = cap ? cap.childNodes[0].textContent.trim() : "Sample video";
+        var iframe = document.createElement("iframe");
+        iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(id);
+        iframe.title = title;
+        iframe.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+        iframe.setAttribute("allowfullscreen", "");
+        iframe.setAttribute("loading", "lazy");
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+        frame.innerHTML = "";
+        frame.appendChild(iframe);
+      });
+    })();
+  </script>
+</body>
+</html>

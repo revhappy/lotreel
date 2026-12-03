@@ -1,0 +1,8 @@
+# Local QA screenshots — not part of the public site
+preview_desktop.png
+preview_mobile.png
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
