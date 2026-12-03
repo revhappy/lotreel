@@ -291,6 +291,16 @@
       font-size: 0.95rem; font-weight: 500; color: var(--dim);
       letter-spacing: 0;
     }
+    .promo-tag {
+      display: inline-block; align-self: flex-start;
+      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.8px;
+      text-transform: uppercase; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 999px;
+      padding: 0.15rem 0.55rem; margin-top: 0.2rem;
+    }
+    .price .call { font-size: 2.3rem; font-weight: 700; color: inherit; letter-spacing: -0.03em; }
+    .price-then { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.4rem; }
+    .price .was { font-size: 1.15rem; font-weight: 500; color: var(--dim); letter-spacing: 0; margin-right: 0.15rem; }
     .lim { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-bottom: 0.85rem; }
     .tier ul { list-style: none; margin-top: 0.2rem; }
     .tier li {
@@ -555,7 +565,9 @@
         <div class="tiers">
           <article class="tier">
             <h3>Starter</h3>
-            <div class="price">$299<span> /month</span></div>
+            <span class="promo-tag">First month promo</span>
+            <div class="price"><s class="was">$299</s> $189<span> first month</span></div>
+            <p class="price-then">then $299/month</p>
             <div class="lim">Up to 50 cars with live ads</div>
             <ul>
               <li>Vertical 9:16 and horizontal 16:9</li>
@@ -566,7 +578,9 @@
           <article class="tier featured">
             <div class="badge">Most popular</div>
             <h3>Pro</h3>
-            <div class="price">$599<span> /month</span></div>
+            <span class="promo-tag">First month promo</span>
+            <div class="price"><s class="was">$599</s> $379<span> first month</span></div>
+            <p class="price-then">then $599/month</p>
             <div class="lim">Up to 150 cars with live ads</div>
             <ul>
               <li>Everything in Starter</li>
@@ -576,19 +590,21 @@
           </article>
           <article class="tier">
             <h3>Group</h3>
-            <div class="price"><span class="from">from </span>$999<span> /mo per rooftop</span></div>
+            <span class="promo-tag">Per rooftop</span>
+            <div class="price"><span class="call">CALL</span></div>
+            <p class="price-then">Call for group pricing</p>
             <div class="lim">Used inventory across rooftops</div>
             <ul>
               <li>Everything in Pro</li>
               <li>Multiple rooftops, each with its own branding</li>
-              <li>Pricing for larger groups on request</li>
+              <li>Custom pricing for larger groups</li>
             </ul>
           </article>
         </div>
-        <p class="fine">Month-to-month. No contract. Setup fee waived for early dealers. Cancel any time.</p>
+        <p class="fine">Promotional first-month pricing: Starter $189 and Pro $379 for your first month, then the regular $299 or $599 per month, billed automatically each month. Month-to-month. No contract. Setup fee waived for early dealers. Cancel any time before your next billing date.</p>
         <div class="promise">
           <strong>You see the ads first.</strong>
-          <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. Same price every month, from day one.</p>
+          <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots and no contract.</p>
         </div>
       </div>
     </section>
