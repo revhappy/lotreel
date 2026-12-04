@@ -28,8 +28,8 @@ Self-hosted files live in `media/`:
 
 | File | Aspect | Voice | Label |
 |---|---|---|---|
-| `cx5-9x16.mp4` | 9:16 | Eric (male) | Sample: 2025 Mazda CX-5 |
-| `modely-9x16.mp4` | 9:16 | Jessica (female) | Sample: 2021 Tesla Model Y |
+| `santafe-9x16.mp4` | 9:16 | Eric (male) | Sample: 2017 Hyundai Santa Fe Sport |
+| `sorento-9x16.mp4` | 9:16 | Jessica (female) | Sample: 2019 Kia Sorento LX |
 | `cx5-16x9.mp4` | 16:9 | Eric (male) | Sample: 2025 Mazda CX-5 |
 | `modely-16x9.mp4` | 16:9 | Jessica (female) | Sample: 2021 Tesla Model Y |
 
