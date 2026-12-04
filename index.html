@@ -329,6 +329,59 @@
     .promise strong { font-family: var(--display); font-size: 1.15rem; display: block; margin-bottom: 0.3rem; }
     .promise p { color: var(--muted); font-size: 0.95rem; }
 
+
+    /* Billing period toggle */
+    .billing-switch { margin-top: 0.15rem; }
+    .billing-toggle {
+      display: flex;
+      justify-content: flex-start;
+      margin: 0 0 1.35rem;
+    }
+    .billing-toggle .toggle {
+      display: inline-flex;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--line-strong);
+      border-radius: 999px;
+      padding: 4px;
+      gap: 2px;
+    }
+    .billing-toggle input {
+      position: absolute;
+      width: 1px; height: 1px;
+      margin: -1px; padding: 0; border: 0;
+      overflow: hidden; clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+    }
+    .billing-toggle label {
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.92rem;
+      color: var(--muted);
+      padding: 0.45rem 1.15rem;
+      border-radius: 999px;
+      line-height: 1.2;
+      user-select: none;
+      text-align: center;
+      min-width: 6.5rem;
+    }
+    .billing-toggle input:checked + label {
+      background: var(--blue);
+      color: #fff;
+    }
+    .billing-toggle input:focus-visible + label {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+    .pricing-annual { display: none; }
+    .billing-switch:has(#billing-annual:checked) .pricing-monthly { display: none; }
+    .billing-switch:has(#billing-annual:checked) .pricing-annual { display: block; }
+    @media (max-width: 520px) {
+      .billing-toggle { justify-content: center; }
+      .billing-toggle label { min-width: 7rem; flex: 1; }
+      .billing-toggle .toggle { width: 100%; max-width: 22rem; }
+    }
+
     /* Contact */
     .contact-panel {
       background: var(--bg-card);
@@ -559,9 +612,20 @@
     <section class="pricing" id="pricing">
       <div class="wrap">
         <div class="section-head">
-          <p class="eyebrow">Simple monthly pricing</p>
+          <p class="eyebrow">Simple pricing</p>
           <h2>Pick a plan that fits the lot</h2>
         </div>
+        <div class="billing-switch">
+          <div class="billing-toggle">
+            <div class="toggle" role="radiogroup" aria-label="Billing period">
+              <input type="radio" name="billing" id="billing-monthly" checked>
+              <label for="billing-monthly">Monthly</label>
+              <input type="radio" name="billing" id="billing-annual">
+              <label for="billing-annual">Annual</label>
+            </div>
+          </div>
+
+          <div class="pricing-monthly">
         <div class="tiers">
           <article class="tier">
             <h3>Starter</h3>
@@ -602,9 +666,54 @@
           </article>
         </div>
         <p class="fine">Promotional first-month pricing: Starter $189 and Pro $379 for your first month, then the regular $299 or $599 per month, billed automatically each month. Month-to-month. No contract. Setup fee waived for early dealers. Cancel any time before your next billing date.</p>
+          </div>
+
+          <div class="pricing-annual">
+        <div class="tiers">
+          <article class="tier">
+            <h3>Starter</h3>
+            <span class="promo-tag">Billed annually</span>
+            <div class="price">$189<span>/mo</span></div>
+            <p class="price-then">billed annually $2,268</p>
+            <div class="lim">Up to 50 cars with live ads</div>
+            <ul>
+              <li>Vertical 9:16 and horizontal 16:9</li>
+              <li>Voiceover, captions, on-screen price, miles and features</li>
+              <li>New listings added automatically</li>
+            </ul>
+          </article>
+          <article class="tier featured">
+            <div class="badge">Most popular</div>
+            <h3>Pro</h3>
+            <span class="promo-tag">Billed annually</span>
+            <div class="price">$379<span>/mo</span></div>
+            <p class="price-then">billed annually $4,548</p>
+            <div class="lim">Up to 150 cars with live ads</div>
+            <ul>
+              <li>Everything in Starter</li>
+              <li>Automatic re-renders when prices change</li>
+              <li>Built for stores that turn inventory weekly</li>
+            </ul>
+          </article>
+          <article class="tier">
+            <h3>Group</h3>
+            <span class="promo-tag">Per rooftop</span>
+            <div class="price"><span class="call">CALL</span></div>
+            <p class="price-then">Call for group pricing</p>
+            <div class="lim">Used inventory across rooftops</div>
+            <ul>
+              <li>Everything in Pro</li>
+              <li>Multiple rooftops, each with its own branding</li>
+              <li>Custom pricing for larger groups</li>
+            </ul>
+          </article>
+        </div>
+        <p class="fine">Annual plans are billed once a year at the monthly rate shown: Starter $2,268/year, Pro $4,548/year. Setup fee waived for early dealers.</p>
+          </div>
+        </div>
         <div class="promise">
           <strong>You see the ads first.</strong>
-          <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots and no contract.</p>
+          <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots. Monthly plans have no contract.</p>
         </div>
       </div>
     </section>
@@ -616,9 +725,8 @@
           <h2>Book a call and we’ll show you ads of your cars</h2>
           <p class="lede">Tell us about the lot. We’ll walk through the sample format, the plan that fits, and how monitoring works once you’re on board.</p>
           <div class="contact-links">
-            <!-- PLACEHOLDERS: replace [Email] and [Phone] once the business email and Google Voice number are ready. -->
-            <a class="btn btn-lg" href="mailto:[Email]">Email [Email]</a>
-            <a class="btn btn-ghost btn-lg" href="tel:[Phone]">Call [Phone]</a>
+            <a class="btn btn-lg" href="mailto:info@lotreel.co">Email info@lotreel.co</a>
+            <a class="btn btn-ghost btn-lg" href="tel:+19493570289">Call (949) 357-0289</a>
           </div>
         </div>
       </div>
@@ -634,6 +742,12 @@
 
   <script>
     (function () {
+      try {
+        if (new URLSearchParams(location.search).get("billing") === "annual") {
+          var annual = document.getElementById("billing-annual");
+          if (annual) annual.checked = true;
+        }
+      } catch (e) {}
       document.querySelectorAll("[data-youtube-id]").forEach(function (el) {
         var id = (el.getAttribute("data-youtube-id") || "").trim();
         if (!id) return;

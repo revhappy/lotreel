@@ -2,13 +2,14 @@
 
 One-page marketing site for [lotreel.co](https://lotreel.co). Static HTML, no build step. This folder is the GitHub Pages repo root (`index.html` at the top level).
 
-The domain has not been purchased yet. Do not rename `CNAME.pending` until it has.
+The custom domain is `lotreel.co` (`CNAME` is already in this repo). Do not change or remove the `CNAME` file.
 
-## Before you go live
+Public contact on the site is `info@lotreel.co` and `(949) 357-0289`. Pricing has Monthly and Annual tabs (Monthly is the default).
 
-1. Replace the contact placeholders in `index.html`. Search for `[Email]` and `[Phone]` (mailto, tel, and the visible button labels). There is a comment above the contact buttons marking them.
+## Before you change contact or samples
+
+1. Contact details live in the `#contact` buttons in `index.html` (`mailto:info@lotreel.co`, `tel:+19493570289`). Update those if the public email or phone changes.
 2. Optional: once unlisted YouTube copies of the samples exist, you can swap a self-hosted `<video>` for a YouTube embed by putting the 11-character video ID in that sample’s `data-youtube-id=""` attribute. Leave it empty to keep the local mp4. Each sample has a `YOUTUBE_ID` comment above it.
-3. After `lotreel.co` is purchased, rename `CNAME.pending` to `CNAME` (the file already contains `lotreel.co`) and add the DNS records below.
 
 Captions should stay in the form “Sample: 2025 Mazda CX-5” / “Sample ad with a fictional listing.” These are fictional listings (real car models, made-up dealer details), not ads for a real dealership.
 
