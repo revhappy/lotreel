@@ -3,742 +3,618 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>LotReel — Automated video ads for used-car dealers</title>
-  <meta name="description" content="Every used car on your lot gets its own video ad, automatically. Built from the photos and specs you already list. Ready for Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube.">
-  <meta name="theme-color" content="#0b0d12">
+  <title>LotReel: video ads for used-car dealers, made from your listing photos</title>
+  <meta name="description" content="LotReel turns the photos and specs you already list into short video ads for the used cars on your lot, vertical 9:16 and horizontal 16:9, with a voiceover, captions and the price on screen. Done for you. Month-to-month.">
+  <meta name="theme-color" content="#e6e7e6">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0b0d12;
-      --bg-elev: #11141b;
-      --bg-card: #161a23;
-      --bg-card-hover: #1b2030;
-      --line: rgba(255,255,255,0.08);
-      --line-strong: rgba(255,255,255,0.14);
-      --text: #f3f5f8;
-      --muted: #9aa3b2;
-      --dim: #7a8494;
-      --blue: #0b5cad;
-      --blue-deep: #084a8c;
-      --accent: #4aa3f0;
-      --accent-soft: rgba(11, 92, 173, 0.22);
-      --radius: 14px;
-      --shadow: 0 18px 50px rgba(0,0,0,0.35);
-      --font: "Inter", system-ui, -apple-system, sans-serif;
-      --display: "Poppins", "Inter", system-ui, sans-serif;
-      --max: 1120px;
-      --pad: clamp(1.25rem, 4vw, 2rem);
+      --studio: #e6e7e6;
+      --floor: #f3f3f2;
+      --asphalt: #1e2124;
+      --graphite: #585d63;
+      --hairline: #c6c8c9;
+      --chip: #0b6fb8;
+
+      --font: "Archivo", "Helvetica Neue", Arial, sans-serif;
+      --wide: 120%;
+      --max: 1200px;
+      --gutter: clamp(1.25rem, 4vw, 2.5rem);
+      --section: clamp(4.5rem, 9vw, 8rem);
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
-    html, body { background: var(--bg); color: var(--text); }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    body, h1, h2, h3, p, ol, ul, figure, dl, dd { margin: 0; padding: 0; }
+    ol, ul { list-style: none; }
+    img, video, iframe { display: block; max-width: 100%; }
+
+    html { background: var(--studio); color: var(--asphalt); }
+    @media (prefers-reduced-motion: no-preference) {
+      html { scroll-behavior: smooth; }
+    }
     body {
       font-family: var(--font);
-      font-size: 17px;
+      font-size: 1.0625rem;
       line-height: 1.55;
+      font-weight: 400;
       -webkit-font-smoothing: antialiased;
       text-rendering: optimizeLegibility;
     }
-    img, video, iframe { max-width: 100%; display: block; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
-    :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+    a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.2em; }
+    a:hover { text-decoration-thickness: 2px; }
+    :focus-visible { outline: 2px solid var(--chip); outline-offset: 3px; border-radius: 2px; }
+
     .skip {
-      position: absolute; left: -999px; top: 0;
-      background: var(--blue); color: #fff; padding: 0.5rem 0.8rem; z-index: 100;
+      position: absolute; left: -999px; top: 0; z-index: 10;
+      background: var(--asphalt); color: #fff; padding: 0.6rem 0.9rem;
     }
     .skip:focus { left: 1rem; top: 1rem; }
 
     .wrap {
-      width: min(var(--max), calc(100% - 2 * var(--pad)));
+      width: min(var(--max), 100% - 2 * var(--gutter));
       margin-inline: auto;
     }
 
-    /* Header */
-    .site-header {
-      position: sticky; top: 0; z-index: 40;
-      background: rgba(11, 13, 18, 0.84);
-      backdrop-filter: blur(14px);
-      -webkit-backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line);
-    }
-    .site-header .wrap {
-      display: flex; align-items: center; justify-content: space-between;
-      height: 64px; gap: 1rem;
-    }
-    .brand {
-      font-family: var(--display); font-weight: 700; font-size: 1.15rem;
-      color: #fff; letter-spacing: 0.2px; display: flex; align-items: center; gap: 0.55rem;
-      text-decoration: none;
-    }
-    .brand:hover { text-decoration: none; color: #fff; }
-    .brand-mark {
-      width: 28px; height: 28px; border-radius: 7px; background: var(--blue);
-      display: grid; place-items: center; flex: none;
-    }
-    .brand-mark svg { width: 16px; height: 16px; display: block; }
-    nav { display: flex; align-items: center; gap: 0.25rem 1.1rem; }
-    nav a { color: var(--muted); font-size: 0.92rem; font-weight: 500; text-decoration: none; }
-    nav a:hover { color: var(--text); }
-    nav .btn { margin-left: 0.35rem; }
-
-    .btn {
-      display: inline-flex; align-items: center; justify-content: center;
-      gap: 0.4rem;
-      background: var(--blue); color: #fff;
-      font-weight: 600; font-size: 0.95rem;
-      padding: 0.7rem 1.15rem; border-radius: 999px;
-      border: 1px solid transparent;
-      text-decoration: none;
-      transition: background 0.15s ease, transform 0.15s ease, border-color 0.15s ease;
-    }
-    .btn:hover { background: var(--blue-deep); text-decoration: none; color: #fff; }
-    .btn-ghost {
-      background: transparent; color: var(--text);
-      border-color: var(--line-strong);
-    }
-    .btn-ghost:hover { background: rgba(255,255,255,0.05); color: #fff; border-color: rgba(255,255,255,0.28); }
-    .btn-lg { padding: 0.9rem 1.4rem; font-size: 1rem; }
-
-    /* Hero */
-    .hero {
-      position: relative;
-      padding: 3.4rem 0 3.2rem;
-      overflow: hidden;
-    }
-    .hero::before {
-      content: "";
-      position: absolute; inset: -20% 10% auto -20%;
-      height: 520px; width: 720px;
-      background: radial-gradient(closest-side, rgba(11,92,173,0.28), transparent 70%);
-      pointer-events: none;
-    }
-    .hero::after {
-      content: "";
-      position: absolute; top: -10%; right: -15%;
-      height: 480px; width: 520px;
-      background: radial-gradient(closest-side, rgba(74,163,240,0.1), transparent 70%);
-      pointer-events: none;
-    }
-    .eyebrow {
-      display: inline-block;
-      font-size: 0.75rem; font-weight: 600; letter-spacing: 1.4px;
-      text-transform: uppercase; color: var(--accent);
-      margin-bottom: 0.9rem;
-    }
-    h1, h2, h3 { font-family: var(--display); font-weight: 700; letter-spacing: -0.02em; line-height: 1.12; }
-    .hero-grid { display: grid; gap: 2.4rem; align-items: center; }
-    @media (min-width: 900px) {
-      .hero-grid { grid-template-columns: 1.15fr 0.8fr; gap: 3rem; }
-    }
-    .hero-phone {
-      display: none;
-      text-decoration: none;
-      color: inherit;
-    }
-    .hero-phone:hover { text-decoration: none; }
-    @media (min-width: 900px) {
-      .hero-phone {
-        display: block;
-        width: min(280px, 100%);
-        margin: 0 auto;
-        padding: 10px;
-        background: #161922;
-        border: 1px solid var(--line-strong);
-        border-radius: 28px;
-        box-shadow: var(--shadow), 0 0 80px rgba(11, 92, 173, 0.18);
-      }
-      .hero-phone img {
-        width: 100%;
-        aspect-ratio: 9 / 16;
-        object-fit: cover;
-        border-radius: 18px;
-      }
+    /* Type: one family, two widths */
+    .display, h1, h2, h3 {
+      font-stretch: var(--wide);
+      font-weight: 600;
+      letter-spacing: -0.02em;
     }
     h1 {
-      font-size: clamp(2.05rem, 5.2vw, 3.55rem);
-      max-width: 18ch;
-      margin-bottom: 1rem;
+      font-size: clamp(2.35rem, 5.4vw, 4.5rem);
+      line-height: 1.02;
+      letter-spacing: -0.03em;
+      max-width: 13.5ch;
     }
-    .lede {
-      font-size: clamp(1.05rem, 2vw, 1.22rem);
-      color: var(--muted); max-width: 38rem;
-      margin-bottom: 1.7rem;
+    h2 {
+      font-size: clamp(1.75rem, 3.1vw, 2.5rem);
+      line-height: 1.08;
     }
-    .hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    h3 {
+      font-size: 1.3125rem;
+      line-height: 1.2;
+      letter-spacing: -0.01em;
+    }
+    .muted { color: var(--graphite); }
 
-    section { padding: 3.4rem 0; }
-    .section-head { margin-bottom: 2rem; max-width: 38rem; }
-    .section-head h2 { font-size: clamp(1.55rem, 3vw, 2rem); margin: 0.2rem 0 0.55rem; }
-    .section-head p { color: var(--muted); }
-    .section-head .eyebrow { color: var(--accent); }
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 3rem;
+      padding: 0.8rem 1.35rem;
+      background: var(--asphalt); color: #fff;
+      border: 0; border-radius: 4px;
+      font: inherit; font-weight: 560; font-size: 1rem; line-height: 1.2;
+      text-decoration: none;
+      transition: background-color 0.15s ease;
+    }
+    .btn:hover { background: #000; }
+    .btn-sm { min-height: 2.5rem; padding: 0.55rem 1rem; font-size: 0.9375rem; }
 
-    /* How it works */
-    .how { background: var(--bg-elev); border-block: 1px solid var(--line); }
-    .steps {
-      display: grid; gap: 1rem;
-      grid-template-columns: 1fr;
+    /* Header */
+    .masthead .wrap {
+      display: flex; align-items: center; justify-content: space-between; gap: 1.5rem;
+      padding-block: 1.25rem;
     }
-    .step {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.35rem 1.3rem 1.4rem;
+    .wordmark {
+      font-stretch: 125%; font-weight: 660; font-size: 1.3rem; letter-spacing: -0.02em;
+      text-decoration: none;
     }
-    .num {
-      width: 32px; height: 32px; border-radius: 50%;
-      background: #fff; color: #0f1724;
-      font-family: var(--display); font-weight: 700; font-size: 0.95rem;
-      display: grid; place-items: center; margin-bottom: 0.85rem;
-    }
-    .step h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 0.4rem; }
-    .step p { color: var(--muted); font-size: 0.98rem; }
+    .masthead nav { display: flex; align-items: center; gap: 1.75rem; font-size: 0.9375rem; }
+    .masthead nav a:not(.btn) { text-decoration: none; color: var(--graphite); }
+    .masthead nav a:not(.btn):hover { color: var(--asphalt); text-decoration: underline; }
 
-    /* Samples */
-    .samples-portrait, .samples-landscape {
-      display: grid; gap: 1.25rem;
+    /* Hero */
+    .hero { padding-top: clamp(2.5rem, 6vw, 5.5rem); }
+    .hero-head {
+      display: grid; gap: 1.75rem;
+      align-items: end;
+      margin-bottom: clamp(2.5rem, 5vw, 4rem);
     }
-    .samples-portrait { grid-template-columns: 1fr; max-width: 300px; margin: 0 auto 1.6rem; }
-    .samples-landscape { grid-template-columns: 1fr; }
-    .sample figcaption {
-      margin-top: 0.7rem;
-      font-size: 0.92rem; font-weight: 600; color: var(--text);
+    .hero-copy { max-width: 30rem; }
+    .hero-copy p { font-size: 1.125rem; line-height: 1.5; }
+    .hero-actions {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem;
+      margin-top: 1.5rem;
     }
-    .sample figcaption span {
-      display: block; font-weight: 400; color: var(--dim); font-size: 0.8rem; margin-top: 0.15rem;
+    .hero-actions .tel { color: var(--graphite); font-size: 1rem; }
+    .hero-actions .tel a { color: var(--asphalt); font-weight: 560; white-space: nowrap; }
+
+    /* Samples: the four real ads as one block */
+    .reel {
+      display: grid; gap: 1.75rem 1rem;
+      grid-template-columns: 1fr 1fr;
     }
+    .reel .sample--landscape { grid-column: 1 / -1; }
     .sample__media {
-      position: relative;
       background: #000;
-      border-radius: 12px;
+      border-radius: 6px;
       overflow: hidden;
-      box-shadow: var(--shadow);
-      border: 1px solid var(--line-strong);
+      box-shadow: 0 1px 2px rgba(30, 33, 36, 0.12), 0 22px 40px -24px rgba(30, 33, 36, 0.55);
     }
     .sample--portrait .sample__media { aspect-ratio: 9 / 16; }
     .sample--landscape .sample__media { aspect-ratio: 16 / 9; }
     .sample__media video,
     .sample__media iframe {
       width: 100%; height: 100%;
-      object-fit: contain;
-      border: 0;
-      background: #000;
+      object-fit: contain; background: #000; border: 0;
     }
-    .disclaimer {
-      margin-top: 1.4rem;
-      font-size: 0.85rem;
-      color: var(--dim);
-      max-width: 40rem;
+    .sample figcaption { margin-top: 0.75rem; font-size: 0.9375rem; line-height: 1.4; }
+    .sample-title { display: block; font-weight: 560; }
+    .sample-meta { display: block; color: var(--graphite); }
+    .reel-note {
+      margin-top: 2rem;
+      max-width: 44rem;
+      font-size: 0.9375rem;
+      color: var(--graphite);
     }
 
-    /* Included */
-    .features {
-      display: grid; gap: 0.85rem;
-      grid-template-columns: 1fr;
-    }
-    .feature {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: var(--radius);
-      padding: 1.1rem 1.15rem 1.15rem;
-    }
-    .feature h3 { font-size: 1.02rem; font-weight: 600; margin-bottom: 0.3rem; }
-    .feature p { color: var(--muted); font-size: 0.94rem; }
-    .icon {
-      width: 34px; height: 34px; border-radius: 9px;
-      background: var(--accent-soft); color: var(--accent);
-      display: grid; place-items: center; margin-bottom: 0.7rem;
-    }
-    .icon svg { width: 18px; height: 18px; display: block; }
+    /* Sections */
+    .band { padding-block: var(--section); }
+    .band-floor { background: var(--floor); }
+    .band-flush { padding-top: 0; }
 
-    /* Pricing */
-    .pricing { background: var(--bg-elev); border-block: 1px solid var(--line); }
-    .tiers {
-      display: grid; gap: 1rem;
-      grid-template-columns: 1fr;
+    /* How it works */
+    .how { display: grid; gap: 2rem; }
+    .steps { counter-reset: step; border-bottom: 1px solid var(--hairline); }
+    .steps li {
+      counter-increment: step;
+      display: grid; gap: 0.35rem 1rem;
+      grid-template-columns: 2.25rem 1fr;
+      padding-block: 1.5rem;
+      border-top: 1px solid var(--hairline);
     }
-    .tier {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 1.4rem 1.3rem 1.35rem;
-      display: flex; flex-direction: column;
+    .steps li::before {
+      content: counter(step);
+      grid-row: 1 / span 2;
+      font-stretch: var(--wide); font-weight: 600; font-size: 1.3125rem; line-height: 1.2;
+      color: var(--graphite);
+      font-variant-numeric: tabular-nums;
     }
-    .tier.featured {
-      border: 2px solid var(--blue);
-      background: linear-gradient(180deg, #132033 0%, var(--bg-card) 50%);
+    .steps p { color: var(--graphite); max-width: 36rem; }
+
+    /* What's in each ad */
+    .anatomy-head { max-width: 40rem; margin-bottom: clamp(2rem, 4vw, 3.5rem); }
+    .anatomy-head p { margin-top: 1rem; color: var(--graphite); }
+    .anatomy { display: grid; gap: 2.5rem; }
+    .still {
       position: relative;
+      width: min(100%, 22rem);
+      align-self: start;
     }
-    .badge {
-      display: inline-block;
-      align-self: flex-start;
-      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.8px;
-      text-transform: uppercase; color: #fff;
-      background: var(--blue);
-      border-radius: 999px; padding: 0.2rem 0.55rem;
-      margin-bottom: 0.55rem;
+    .still img {
+      width: 100%; height: auto;
+      border-radius: 6px;
+      box-shadow: 0 1px 2px rgba(30, 33, 36, 0.12), 0 22px 40px -24px rgba(30, 33, 36, 0.55);
     }
-    .tier h3 { font-size: 1.2rem; font-weight: 600; }
-    .price {
-      font-family: var(--display); font-weight: 700;
-      font-size: 2.3rem; letter-spacing: -0.03em;
-      margin: 0.25rem 0 0.15rem; line-height: 1.1;
+    .pin, .key {
+      display: inline-grid; place-items: center;
+      width: 1.375rem; height: 1.375rem; border-radius: 50%;
+      background: var(--chip); color: #fff;
+      font-size: 0.75rem; font-weight: 600; line-height: 1;
+      font-variant-numeric: tabular-nums;
     }
-    .price span, .price .from {
-      font-size: 0.95rem; font-weight: 500; color: var(--dim);
-      letter-spacing: 0;
+    .pin {
+      position: absolute; transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 2px #fff;
+      transition: transform 0.15s ease;
     }
-    .promo-tag {
-      display: inline-block; align-self: flex-start;
-      font-size: 0.7rem; font-weight: 600; letter-spacing: 0.8px;
-      text-transform: uppercase; color: var(--accent);
-      border: 1px solid var(--accent); border-radius: 999px;
-      padding: 0.15rem 0.55rem; margin-top: 0.2rem;
+    .legend { display: grid; gap: 1.5rem; }
+    .legend li {
+      display: grid; grid-template-columns: 1.375rem 1fr; gap: 0.2rem 1rem;
     }
-    .price .call { font-size: 2.3rem; font-weight: 700; color: inherit; letter-spacing: -0.03em; }
-    .price-then { color: var(--muted); font-size: 0.92rem; margin: 0 0 0.4rem; }
-    .price .was { font-size: 1.15rem; font-weight: 500; color: var(--dim); letter-spacing: 0; margin-right: 0.15rem; }
-    .lim { color: var(--accent); font-weight: 600; font-size: 0.92rem; margin-bottom: 0.85rem; }
-    .tier ul { list-style: none; margin-top: 0.2rem; }
-    .tier li {
-      position: relative; padding-left: 1.15rem;
-      color: var(--muted); font-size: 0.94rem;
-      margin-bottom: 0.4rem;
-    }
-    .tier li::before {
-      content: "";
-      position: absolute; left: 2px; top: 0.48em;
-      width: 7px; height: 7px; border-radius: 50%;
-      background: var(--accent);
-    }
-    .fine {
-      margin-top: 1.3rem;
-      color: var(--muted);
-      font-size: 0.95rem;
-    }
-    .promise {
-      margin-top: 1.4rem;
-      background: #0f1724;
-      border: 1px solid var(--line-strong);
-      border-radius: 14px;
-      padding: 1.15rem 1.25rem;
-    }
-    .promise strong { font-family: var(--display); font-size: 1.15rem; display: block; margin-bottom: 0.3rem; }
-    .promise p { color: var(--muted); font-size: 0.95rem; }
+    .legend .key { grid-row: 1 / span 2; margin-top: 0.1rem; }
+    .legend h3 { font-size: 1.0625rem; font-stretch: 100%; font-weight: 600; letter-spacing: 0; line-height: 1.4; }
+    .legend p { color: var(--graphite); }
+    .also { margin-top: 2.75rem; display: grid; gap: 1rem; max-width: 36rem; }
+    .also p { color: var(--graphite); }
+    .also strong { color: var(--asphalt); font-weight: 600; }
 
-
-    /* Billing period toggle */
-    .billing-switch { margin-top: 0.15rem; }
-    .billing-toggle {
-      display: flex;
-      justify-content: flex-start;
-      margin: 0 0 1.35rem;
-    }
-    .billing-toggle .toggle {
-      display: inline-flex;
-      align-items: center;
-      background: var(--bg);
-      border: 1px solid var(--line-strong);
-      border-radius: 999px;
-      padding: 4px;
-      gap: 2px;
-    }
-    .billing-toggle input {
-      position: absolute;
-      width: 1px; height: 1px;
-      margin: -1px; padding: 0; border: 0;
-      overflow: hidden; clip: rect(0, 0, 0, 0);
-      white-space: nowrap;
-    }
-    .billing-toggle label {
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.92rem;
-      color: var(--muted);
-      padding: 0.45rem 1.15rem;
-      border-radius: 999px;
-      line-height: 1.2;
-      user-select: none;
-      text-align: center;
-      min-width: 6.5rem;
-    }
-    .billing-toggle input:checked + label {
-      background: var(--blue);
-      color: #fff;
-    }
-    .billing-toggle input:focus-visible + label {
-      outline: 2px solid var(--accent);
-      outline-offset: 3px;
-    }
-    .pricing-annual { display: none; }
-    .billing-switch:has(#billing-annual:checked) .pricing-monthly { display: none; }
-    .billing-switch:has(#billing-annual:checked) .pricing-annual { display: block; }
-    @media (max-width: 520px) {
-      .billing-toggle { justify-content: center; }
-      .billing-toggle label { min-width: 7rem; flex: 1; }
-      .billing-toggle .toggle { width: 100%; max-width: 22rem; }
+    /* Point at the pin a reader is looking at */
+    .anatomy:has(.legend li:nth-child(1):hover) .pin:nth-of-type(1),
+    .anatomy:has(.legend li:nth-child(2):hover) .pin:nth-of-type(2),
+    .anatomy:has(.legend li:nth-child(3):hover) .pin:nth-of-type(3),
+    .anatomy:has(.legend li:nth-child(4):hover) .pin:nth-of-type(4),
+    .anatomy:has(.legend li:nth-child(5):hover) .pin:nth-of-type(5),
+    .anatomy:has(.legend li:nth-child(6):hover) .pin:nth-of-type(6) {
+      transform: translate(-50%, -50%) scale(1.3);
     }
 
-    /* Contact */
-    .contact-panel {
-      background: var(--bg-card);
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      padding: 1.7rem 1.4rem;
+    /* Pricing: a spec sheet, not cards */
+    .pricing-head {
+      display: grid; gap: 1.5rem;
+      align-items: end;
+      margin-bottom: 2.5rem;
     }
-    .contact-panel h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin-bottom: 0.55rem; }
-    .contact-panel .lede { margin-bottom: 1.2rem; font-size: 1.02rem; }
-    .contact-links { display: flex; flex-wrap: wrap; gap: 0.7rem 1.5rem; align-items: center; }
-    .placeholder { color: var(--dim); font-style: normal; }
+    .pricing-head p { color: var(--graphite); max-width: 34rem; margin-top: 1rem; }
 
-    /* Footer */
-    footer {
-      border-top: 1px solid var(--line);
-      padding: 1.4rem 0 2rem;
-      color: var(--dim);
-      font-size: 0.9rem;
+    .billing { justify-self: start; display: inline-flex; border: 1px solid var(--hairline); border-radius: 4px; padding: 3px; background: var(--studio); }
+    .billing input {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
     }
-    footer .wrap { display: flex; flex-wrap: wrap; gap: 0.4rem 1.2rem; justify-content: space-between; }
-    footer a { color: var(--muted); }
-    footer .brand-mini { color: var(--text); font-weight: 600; }
+    .billing label {
+      cursor: pointer; user-select: none;
+      min-width: 6.5rem; padding: 0.5rem 1rem;
+      border-radius: 2px;
+      text-align: center; font-size: 0.9375rem; font-weight: 560; color: var(--graphite);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+    .billing input:checked + label { background: var(--asphalt); color: #fff; }
+    .billing input:focus-visible + label { outline: 2px solid var(--chip); outline-offset: 2px; }
 
+    .plans { border-bottom: 1px solid var(--asphalt); }
+    .plan {
+      display: grid; gap: 0.75rem 1.5rem;
+      grid-template-columns: 1fr;
+      grid-template-areas: "name" "price" "limit" "list";
+      padding-block: 1.75rem;
+      border-top: 1px solid var(--hairline);
+    }
+    .plan:first-child { border-top-color: var(--asphalt); }
+    .plan-name { grid-area: name; font-size: 1.75rem; line-height: 1.1; }
+    .plan-price { grid-area: price; }
+    .plan-limit { grid-area: limit; font-weight: 560; }
+    .plan-list { grid-area: list; color: var(--graphite); font-size: 0.9688rem; }
+    .plan-list li + li { margin-top: 0.3rem; }
+
+    .amount {
+      font-stretch: var(--wide); font-weight: 600;
+      font-size: clamp(1.9rem, 3.4vw, 2.5rem); line-height: 1; letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums lining-nums;
+    }
+    .amount small { font-size: 0.9375rem; font-stretch: 100%; font-weight: 400; letter-spacing: 0; color: var(--graphite); }
+    .amount-call { font-size: 1.3125rem; line-height: 1.2; }
+    .then { margin-top: 0.4rem; font-size: 0.9375rem; color: var(--graphite); }
+
+    .fine { margin-top: 1.5rem; max-width: 50rem; font-size: 0.9375rem; color: var(--graphite); }
+
+    .price-annual, .fine-annual { display: none; }
+    .billing-switch:has(#billing-annual:checked) .price-monthly,
+    .billing-switch:has(#billing-annual:checked) .fine-monthly { display: none; }
+    .billing-switch:has(#billing-annual:checked) .price-annual,
+    .billing-switch:has(#billing-annual:checked) .fine-annual { display: block; }
+
+    /* Contact: the one dark moment */
+    .contact {
+      background: var(--asphalt); color: #eceded;
+      padding-top: var(--section);
+    }
+    .contact :focus-visible { outline-color: #8cc4ef; }
+    .contact h2 { color: #fff; }
+    .contact-lede { margin-top: 1rem; max-width: 34rem; color: #aab0b5; font-size: 1.125rem; }
+    .reach { margin-top: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid #3a3f44; }
+    .reach a {
+      display: grid; gap: 0.25rem;
+      padding-block: clamp(1.25rem, 2.5vw, 2rem);
+      border-bottom: 1px solid #3a3f44;
+      text-decoration: none; color: #fff;
+    }
+    .reach .via { font-size: 0.9375rem; color: #aab0b5; }
+    .reach .big {
+      font-stretch: 125%; font-weight: 560;
+      font-size: clamp(1.6rem, 6.4vw, 5rem); line-height: 1.05; letter-spacing: -0.03em;
+      overflow-wrap: anywhere;
+    }
+    .reach a:hover .big { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.12em; }
+
+    .site-foot {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.5rem 1.5rem;
+      padding-block: 2rem 2.5rem;
+      font-size: 0.9375rem; color: #aab0b5;
+    }
+    .site-foot a { color: #eceded; }
+
+    /* Tablet */
     @media (min-width: 640px) {
-      .samples-portrait { grid-template-columns: 1fr 1fr; max-width: 680px; }
-    }
-    @media (min-width: 720px) {
-      .hero { padding: 5rem 0 4.2rem; }
-      .steps { grid-template-columns: repeat(3, 1fr); gap: 1.15rem; }
-      .samples-landscape { grid-template-columns: 1fr 1fr; }
-      .features { grid-template-columns: 1fr 1fr; }
-      .tiers { grid-template-columns: repeat(3, 1fr); align-items: stretch; }
-      .contact-panel { padding: 2.2rem 2.2rem; }
-    }
-    @media (min-width: 960px) {
-      .features { grid-template-columns: repeat(3, 1fr); }
-      .feature--wide {
-        grid-column: 1 / -1;
-        display: flex;
-        align-items: flex-start;
-        gap: 1.1rem;
+      .reel .sample--landscape { grid-column: auto; }
+      .reel { gap: 2rem 1.25rem; }
+      .plan {
+        grid-template-columns: minmax(8rem, 1.1fr) minmax(12rem, 1.4fr) minmax(0, 2fr);
+        grid-template-areas:
+          "name price limit"
+          "name price list";
+        align-items: start;
+        padding-block: 2rem;
       }
-      .feature--wide .icon { margin-bottom: 0; }
-      .feature--wide .feature-copy { flex: 1; min-width: 0; }
-      .feature--wide h3 { margin-top: 0.15rem; }
     }
+
+    /* Desktop */
+    @media (min-width: 960px) {
+      .hero-head { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: 3rem; }
+      .reel {
+        grid-template-columns: 1fr 1fr 1.42fr;
+        grid-template-rows: auto auto;
+        gap: 1.75rem 1.5rem;
+        align-items: start;
+      }
+      .reel .sample--portrait { grid-row: 1 / span 2; }
+      .reel .sample--landscape { grid-column: 3; }
+
+      .how { grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: 3rem; }
+      .steps li { grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr); gap: 0 1.5rem; }
+      .steps li::before { grid-row: auto; }
+
+      .anatomy { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 4rem; }
+
+      .pricing-head { grid-template-columns: 1fr auto; }
+
+      .plan {
+        grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) minmax(0, 2.6fr) minmax(0, 3.6fr);
+        grid-template-areas: "name price limit list";
+        padding-block: 2.25rem;
+      }
+      .plan-limit { padding-top: 0.35rem; }
+      .plan-list { padding-top: 0.35rem; }
+    }
+
     @media (max-width: 520px) {
-      nav .nav-hide { display: none; }
-      .samples-portrait { gap: 0.75rem; }
-      body { font-size: 16px; }
+      body { font-size: 1rem; }
+      .masthead nav .nav-hide { display: none; }
+      .hero-copy p { font-size: 1.0625rem; }
+      .reel { gap: 1.5rem 0.75rem; }
+      .sample figcaption { font-size: 0.875rem; }
     }
+
     @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      * { transition: none !important; }
+      *, *::before, *::after { transition: none !important; }
     }
   </style>
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
-  <header class="site-header">
+
+  <header class="masthead">
     <div class="wrap">
-      <a class="brand" href="#">
-        <span class="brand-mark" aria-hidden="true">
-          <svg viewBox="0 0 16 16" fill="none"><path d="M5.3 3.2 12.7 8 5.3 12.8V3.2Z" fill="#fff"/></svg>
-        </span>
-        LotReel
-      </a>
+      <a class="wordmark" href="#main" aria-label="LotReel home">LotReel</a>
       <nav aria-label="Primary">
         <a class="nav-hide" href="#samples">Samples</a>
         <a class="nav-hide" href="#pricing">Pricing</a>
-        <a class="btn" href="#contact">Book a call</a>
+        <a class="btn btn-sm" href="#contact">Book a call</a>
       </nav>
     </div>
   </header>
 
   <main id="main">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Automated video ads for used-car dealers</p>
-          <h1>Every used car on your lot gets its own video ad. Automatically.</h1>
-          <p class="lede">Built from the photos and specs you already list. Ready for Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube.</p>
-          <div class="hero-actions">
-            <a class="btn btn-lg" href="#contact">Book a call</a>
-            <a class="btn btn-ghost btn-lg" href="#samples">Watch sample ads</a>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap">
+        <div class="hero-head">
+          <h1 id="hero-title">We make video ads from your listing photos.</h1>
+          <div class="hero-copy">
+            <p>For independent used-car dealers. Each car gets a short ad with a voiceover, captions, and its price and miles on screen, in vertical 9:16 and horizontal 16:9. You don’t film anything.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#contact">Book a call</a>
+              <p class="tel">or call <a href="tel:+19493570289">(949) 357-0289</a></p>
+            </div>
           </div>
         </div>
-        <a class="hero-phone" href="#samples">
-          <img src="media/camry-9x16.jpg" alt="Sample 9:16 video ad of a 2025 Toyota Camry XSE. Sample ad with a fictional listing.">
-        </a>
-      </div>
-    </section>
 
-    <section class="how" id="how">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">How it works</p>
-          <h2>Three steps. No filming.</h2>
-        </div>
-        <div class="steps">
-          <article class="step">
-            <div class="num">1</div>
-            <h3>We watch your site</h3>
-            <p>Point us to your inventory feed or website. When a new car is listed, we see it. No filming, and no new app for your team.</p>
-          </article>
-          <article class="step">
-            <div class="num">2</div>
-            <h3>We make the video</h3>
-            <p>Script, on-screen specs, captions, and a pro voiceover, in both 9:16 and 16:9. You approve the look before anything goes out.</p>
-          </article>
-          <article class="step">
-            <div class="num">3</div>
-            <h3>You post it</h3>
-            <p>Share to Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and the price on the video stays in sync with the lot.</p>
-          </article>
-        </div>
-      </div>
-    </section>
+        <div id="samples" class="reel-wrap" role="region" aria-label="Sample ads">
+          <div class="reel">
+            <!-- Sample: 2025 Toyota Camry XSE (Eric, male voice). Self-hosted mp4 is the default. -->
+            <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+            <figure class="sample sample--portrait" data-youtube-id="">
+              <div class="sample__media">
+                <video controls playsinline preload="metadata" poster="media/camry-9x16.jpg" src="media/camry-9x16.mp4">
+                  Your browser doesn’t play this video. <a href="media/camry-9x16.mp4">Download the 2025 Toyota Camry XSE sample</a>.
+                </video>
+              </div>
+              <figcaption><span class="sample-title">Sample: 2025 Toyota Camry XSE</span><span class="sample-meta">Vertical 9:16. Voice: Eric.</span></figcaption>
+            </figure>
 
-    <section id="samples">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Sample ads</p>
-          <h2>See the format</h2>
-          <p>Every ad comes standard at about 40 seconds, with a voiceover, captions, and on-screen specs, in vertical for social and horizontal for your website. And if you'd like something different, we can customize it: tell us what you want, and if you need something unique to your dealership, we'll build it your way.</p>
-        </div>
+            <!-- Sample: 2019 Kia Sorento LX (Jessica, female voice). -->
+            <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+            <figure class="sample sample--portrait" data-youtube-id="">
+              <div class="sample__media">
+                <video controls playsinline preload="metadata" poster="media/sorento-9x16.jpg" src="media/sorento-9x16.mp4">
+                  Your browser doesn’t play this video. <a href="media/sorento-9x16.mp4">Download the 2019 Kia Sorento LX sample</a>.
+                </video>
+              </div>
+              <figcaption><span class="sample-title">Sample: 2019 Kia Sorento LX</span><span class="sample-meta">Vertical 9:16. Voice: Jessica.</span></figcaption>
+            </figure>
 
-        <div class="samples-portrait">
-          <!-- Sample: 2025 Toyota Camry XSE (Eric, male voice). Self-hosted mp4 is the default. -->
-          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
-          <figure class="sample sample--portrait" data-youtube-id="">
-            <div class="sample__media">
-              <video controls playsinline preload="metadata" poster="media/camry-9x16.jpg" src="media/camry-9x16.mp4">
-                Your browser doesn’t play this video. <a href="media/camry-9x16.mp4">Download the 2025 Toyota Camry XSE sample</a>.
-              </video>
-            </div>
-            <figcaption>Sample: 2025 Toyota Camry XSE<span>9:16 · Eric · Sample ad with a fictional listing</span></figcaption>
-          </figure>
+            <!-- Sample: 2025 Mazda CX-5 (Eric, male voice), 16:9. -->
+            <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+            <figure class="sample sample--landscape" data-youtube-id="">
+              <div class="sample__media">
+                <video controls playsinline preload="metadata" poster="media/cx5-16x9.jpg" src="media/cx5-16x9.mp4">
+                  Your browser doesn’t play this video. <a href="media/cx5-16x9.mp4">Download the 2025 Mazda CX-5 sample</a>.
+                </video>
+              </div>
+              <figcaption><span class="sample-title">Sample: 2025 Mazda CX-5</span><span class="sample-meta">Horizontal 16:9. Voice: Eric.</span></figcaption>
+            </figure>
 
-          <!-- Sample: 2019 Kia Sorento LX (Jessica, female voice). -->
-          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
-          <figure class="sample sample--portrait" data-youtube-id="">
-            <div class="sample__media">
-              <video controls playsinline preload="metadata" poster="media/sorento-9x16.jpg" src="media/sorento-9x16.mp4">
-                Your browser doesn’t play this video. <a href="media/sorento-9x16.mp4">Download the 2019 Kia Sorento LX sample</a>.
-              </video>
-            </div>
-            <figcaption>Sample: 2019 Kia Sorento LX<span>9:16 · Jessica voice · Sample ad with a fictional listing</span></figcaption>
-          </figure>
-        </div>
-
-        <div class="samples-landscape">
-          <!-- Sample: 2025 Mazda CX-5 (Eric, male voice), 16:9. -->
-          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
-          <figure class="sample sample--landscape" data-youtube-id="">
-            <div class="sample__media">
-              <video controls playsinline preload="metadata" poster="media/cx5-16x9.jpg" src="media/cx5-16x9.mp4">
-                Your browser doesn’t play this video. <a href="media/cx5-16x9.mp4">Download the 2025 Mazda CX-5 sample</a>.
-              </video>
-            </div>
-            <figcaption>Sample: 2025 Mazda CX-5<span>16:9 · Eric voice · Sample ad with a fictional listing</span></figcaption>
-          </figure>
-
-          <!-- Sample: 2021 Tesla Model Y (Jessica, female voice), 16:9. -->
-          <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
-          <figure class="sample sample--landscape" data-youtube-id="">
-            <div class="sample__media">
-              <video controls playsinline preload="metadata" poster="media/modely-16x9.jpg" src="media/modely-16x9.mp4">
-                Your browser doesn’t play this video. <a href="media/modely-16x9.mp4">Download the 2021 Tesla Model Y sample</a>.
-              </video>
-            </div>
-            <figcaption>Sample: 2021 Tesla Model Y<span>16:9 · Jessica voice · Sample ad with a fictional listing</span></figcaption>
-          </figure>
-        </div>
-
-        <p class="disclaimer">Sample ads with fictional listings, shown to demonstrate the format, including both a male and a female voiceover.</p>
-      </div>
-    </section>
-
-    <section id="included">
-      <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">What’s included</p>
-          <h2>A finished ad for every car, not a template you have to finish</h2>
-        </div>
-        <div class="features">
-          <article class="feature">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 6h14M5 12h10M5 18h12"/></svg></div>
-            <h3>Script from the listing</h3>
-            <p>We write a short, natural script from the car’s real photos and specs. No stock lines about features the listing doesn’t have.</p>
-          </article>
-          <article class="feature">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h16v10H4z"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg></div>
-            <h3>Pro voiceover</h3>
-            <p>A natural-sounding voiceover that reads the car’s actual specs. We alternate male and female voices across a dealer’s inventory.</p>
-          </article>
-          <article class="feature">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 18h16M6 14l3-4 3 3 4-6 3 7"/></svg></div>
-            <h3>On-screen specs</h3>
-            <p>Price, mileage, and the key features stay on screen so shoppers can take it in at a glance.</p>
-          </article>
-          <article class="feature">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M8 17V7h8v10"/><path d="M8 11h8"/></svg></div>
-            <h3>Captions, word by word</h3>
-            <p>Timed captions so the ad still works with the sound off, on Reels, TikTok, Shorts, and Marketplace.</p>
-          </article>
-          <article class="feature">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9l5 3-5 3z"/></svg></div>
-            <h3>Both sizes, every car</h3>
-            <p>Vertical 9:16 for social and Marketplace, plus 16:9 for your website and YouTube. Your dealership name, phone, and location are on every video.</p>
-          </article>
-          <article class="feature">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 6v6l3 2"/><circle cx="12" cy="12" r="8"/></svg></div>
-            <h3>New listings and price changes</h3>
-            <p>We watch your site for new cars and, on Pro and Group, re-render an ad when the price changes so it still matches the lot.</p>
-          </article>
-          <article class="feature feature--wide">
-            <div class="icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M7 4h10v4H7zM6 8h12v12H6z"/><path d="M9 12h6M9 16h4"/></svg></div>
-            <div class="feature-copy">
-            <h3>California CARS Act–ready</h3>
-            <p>Pricing follows the most complete price the dealer states. When a total or purchase price isn’t listed, the ad adds “plus tax, registration &amp; fees.” The end card always shows the VIN and stock number.</p>
-            </div>
-          </article>
+            <!-- Sample: 2021 Tesla Model Y (Jessica, female voice), 16:9. -->
+            <!-- YOUTUBE_ID: paste an unlisted YouTube video ID into data-youtube-id to swap this for an embed. Leave empty to use the local file. -->
+            <figure class="sample sample--landscape" data-youtube-id="">
+              <div class="sample__media">
+                <video controls playsinline preload="metadata" poster="media/modely-16x9.jpg" src="media/modely-16x9.mp4">
+                  Your browser doesn’t play this video. <a href="media/modely-16x9.mp4">Download the 2021 Tesla Model Y sample</a>.
+                </video>
+              </div>
+              <figcaption><span class="sample-title">Sample: 2021 Tesla Model Y</span><span class="sample-meta">Horizontal 16:9. Voice: Jessica.</span></figcaption>
+            </figure>
+          </div>
+          <p class="reel-note">These samples use fictional listings: real models, made-up dealers. Each ad runs about 40 seconds. There are two voices, Eric (male) and Jessica (female), and we alternate them across your inventory.</p>
         </div>
       </div>
     </section>
 
-    <section class="pricing" id="pricing">
+    <section class="band" id="how" aria-labelledby="how-title">
+      <div class="wrap how">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li>
+            <h3>Send us your website</h3>
+            <p>Point us to your inventory feed or website. When you list a new car, we see it. Nobody films anything, and your team has no new app to learn.</p>
+          </li>
+          <li>
+            <h3>We make the ads</h3>
+            <p>We write a script from each car’s real photos and specs, then add the voiceover, captions and on-screen specs in 9:16 and 16:9. You approve the look before anything goes out.</p>
+          </li>
+          <li>
+            <h3>You post them</h3>
+            <p>Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and on Pro and Group we re-render an ad when its price changes.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="band band-flush" id="included" aria-labelledby="included-title">
       <div class="wrap">
-        <div class="section-head">
-          <p class="eyebrow">Simple pricing</p>
-          <h2>Pick a plan that fits the lot</h2>
+        <div class="anatomy-head">
+          <h2 id="included-title">What’s in each ad</h2>
+          <p>A frame from the Sorento sample. Everything on screen comes from the listing you already posted.</p>
         </div>
-        <div class="billing-switch">
-          <div class="billing-toggle">
-            <div class="toggle" role="radiogroup" aria-label="Billing period">
-              <input type="radio" name="billing" id="billing-monthly" checked>
-              <label for="billing-monthly">Monthly</label>
-              <input type="radio" name="billing" id="billing-annual">
-              <label for="billing-annual">Annual</label>
+        <div class="anatomy">
+          <div class="still">
+            <img src="media/sorento-9x16.jpg" width="720" height="1280" loading="lazy" alt="A frame from the 2019 Kia Sorento LX sample ad: dealership name and title at the top, a blue price and miles box, the listing photo, an in-stock title card, a caption, and a phone and city bar at the bottom.">
+            <span class="pin" style="left: 36%; top: 5.5%" aria-hidden="true">1</span>
+            <span class="pin" style="left: 46%; top: 13.2%" aria-hidden="true">2</span>
+            <span class="pin" style="left: 91%; top: 23%" aria-hidden="true">3</span>
+            <span class="pin" style="left: 89%; top: 69%" aria-hidden="true">4</span>
+            <span class="pin" style="left: 87%; top: 83%" aria-hidden="true">5</span>
+            <span class="pin" style="left: 86%; top: 92.7%" aria-hidden="true">6</span>
+          </div>
+          <div>
+            <ol class="legend">
+              <li>
+                <span class="key" aria-hidden="true">1</span>
+                <h3>Your dealership’s name</h3>
+                <p>On every ad, above the year, make and model.</p>
+              </li>
+              <li>
+                <span class="key" aria-hidden="true">2</span>
+                <h3>Price and miles</h3>
+                <p>Pricing follows the most complete price you state. When a total or purchase price isn’t listed, the ad adds “plus tax, registration &amp; fees,” so it’s ready for the California CARS Act.</p>
+              </li>
+              <li>
+                <span class="key" aria-hidden="true">3</span>
+                <h3>Your listing photos</h3>
+                <p>The photos you already took, cut to the voiceover.</p>
+              </li>
+              <li>
+                <span class="key" aria-hidden="true">4</span>
+                <h3>The car, at a glance</h3>
+                <p>Year, make, model and trim, with miles and key features on screen.</p>
+              </li>
+              <li>
+                <span class="key" aria-hidden="true">5</span>
+                <h3>Captions, word by word</h3>
+                <p>Timed to the voiceover, so the ad works with the sound off.</p>
+              </li>
+              <li>
+                <span class="key" aria-hidden="true">6</span>
+                <h3>Your phone and city</h3>
+                <p>So a shopper knows who to call and where the car is.</p>
+              </li>
+            </ol>
+            <div class="also">
+              <p><strong>The voiceover reads the car’s actual specs.</strong> We write the script from the listing, with no stock lines about features the car doesn’t have.</p>
+              <p><strong>The end card shows the VIN and stock number.</strong></p>
+              <p><strong>Want a different look?</strong> Tell us what you need for your dealership, and we’ll build it your way.</p>
             </div>
           </div>
+        </div>
+      </div>
+    </section>
 
-          <div class="pricing-monthly">
-        <div class="tiers">
-          <article class="tier">
-            <h3>Starter</h3>
-            <span class="promo-tag">First month promo</span>
-            <div class="price"><s class="was">$299</s> $189<span> first month</span></div>
-            <p class="price-then">then $299/month</p>
-            <div class="lim">Up to 50 cars with live ads</div>
-            <ul>
+    <section class="band band-floor" id="pricing" aria-labelledby="pricing-title">
+      <div class="wrap billing-switch">
+        <div class="pricing-head">
+          <div>
+            <h2 id="pricing-title">Pricing</h2>
+            <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots. Monthly plans have no contract.</p>
+          </div>
+          <div class="billing" role="radiogroup" aria-label="Billing period">
+            <input type="radio" name="billing" id="billing-monthly" checked>
+            <label for="billing-monthly">Monthly</label>
+            <input type="radio" name="billing" id="billing-annual">
+            <label for="billing-annual">Annual</label>
+          </div>
+        </div>
+
+        <div class="plans">
+          <article class="plan" aria-labelledby="plan-starter">
+            <h3 class="plan-name" id="plan-starter">Starter</h3>
+            <div class="plan-price">
+              <div class="price-monthly">
+                <p class="amount">$189 <small>first month</small></p>
+                <p class="then">then $299/month</p>
+              </div>
+              <div class="price-annual">
+                <p class="amount">$189<small>/mo</small></p>
+                <p class="then">billed annually $2,268</p>
+              </div>
+            </div>
+            <p class="plan-limit">Up to 50 cars with live ads</p>
+            <ul class="plan-list">
               <li>Vertical 9:16 and horizontal 16:9</li>
               <li>Voiceover, captions, on-screen price, miles and features</li>
               <li>New listings added automatically</li>
             </ul>
           </article>
-          <article class="tier featured">
-            <div class="badge">Most popular</div>
-            <h3>Pro</h3>
-            <span class="promo-tag">First month promo</span>
-            <div class="price"><s class="was">$599</s> $379<span> first month</span></div>
-            <p class="price-then">then $599/month</p>
-            <div class="lim">Up to 150 cars with live ads</div>
-            <ul>
+
+          <article class="plan" aria-labelledby="plan-pro">
+            <h3 class="plan-name" id="plan-pro">Pro</h3>
+            <div class="plan-price">
+              <div class="price-monthly">
+                <p class="amount">$379 <small>first month</small></p>
+                <p class="then">then $599/month</p>
+              </div>
+              <div class="price-annual">
+                <p class="amount">$379<small>/mo</small></p>
+                <p class="then">billed annually $4,548</p>
+              </div>
+            </div>
+            <p class="plan-limit">Up to 150 cars with live ads</p>
+            <ul class="plan-list">
               <li>Everything in Starter</li>
               <li>Automatic re-renders when prices change</li>
               <li>Built for stores that turn inventory weekly</li>
             </ul>
           </article>
-          <article class="tier">
-            <h3>Group</h3>
-            <span class="promo-tag">Per rooftop</span>
-            <div class="price"><span class="call">CALL</span></div>
-            <p class="price-then">Call for group pricing</p>
-            <div class="lim">Used inventory across rooftops</div>
-            <ul>
+
+          <article class="plan" aria-labelledby="plan-group">
+            <h3 class="plan-name" id="plan-group">Group</h3>
+            <div class="plan-price">
+              <p class="amount amount-call">Call for group pricing</p>
+              <p class="then">Per rooftop</p>
+            </div>
+            <p class="plan-limit">Used inventory across rooftops</p>
+            <ul class="plan-list">
               <li>Everything in Pro</li>
               <li>Multiple rooftops, each with its own branding</li>
               <li>Custom pricing for larger groups</li>
             </ul>
           </article>
         </div>
-        <p class="fine">Promotional first-month pricing: Starter $189 and Pro $379 for your first month, then the regular $299 or $599 per month, billed automatically each month. Month-to-month. No contract. Setup fee waived for early dealers. Cancel any time before your next billing date.</p>
-          </div>
 
-          <div class="pricing-annual">
-        <div class="tiers">
-          <article class="tier">
-            <h3>Starter</h3>
-            <span class="promo-tag">Billed annually</span>
-            <div class="price">$189<span>/mo</span></div>
-            <p class="price-then">billed annually $2,268</p>
-            <div class="lim">Up to 50 cars with live ads</div>
-            <ul>
-              <li>Vertical 9:16 and horizontal 16:9</li>
-              <li>Voiceover, captions, on-screen price, miles and features</li>
-              <li>New listings added automatically</li>
-            </ul>
-          </article>
-          <article class="tier featured">
-            <div class="badge">Most popular</div>
-            <h3>Pro</h3>
-            <span class="promo-tag">Billed annually</span>
-            <div class="price">$379<span>/mo</span></div>
-            <p class="price-then">billed annually $4,548</p>
-            <div class="lim">Up to 150 cars with live ads</div>
-            <ul>
-              <li>Everything in Starter</li>
-              <li>Automatic re-renders when prices change</li>
-              <li>Built for stores that turn inventory weekly</li>
-            </ul>
-          </article>
-          <article class="tier">
-            <h3>Group</h3>
-            <span class="promo-tag">Per rooftop</span>
-            <div class="price"><span class="call">CALL</span></div>
-            <p class="price-then">Call for group pricing</p>
-            <div class="lim">Used inventory across rooftops</div>
-            <ul>
-              <li>Everything in Pro</li>
-              <li>Multiple rooftops, each with its own branding</li>
-              <li>Custom pricing for larger groups</li>
-            </ul>
-          </article>
-        </div>
-        <p class="fine">Annual plans are billed once a year at the monthly rate shown: Starter $2,268/year, Pro $4,548/year. Setup fee waived for early dealers.</p>
-          </div>
-        </div>
-        <div class="promise">
-          <strong>You see the ads first.</strong>
-          <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots. Monthly plans have no contract.</p>
-        </div>
+        <p class="fine fine-monthly">Promotional first-month pricing: Starter $189 and Pro $379 for your first month, then the regular $299 or $599 per month, billed automatically each month. Month-to-month. No contract. Setup fee waived for early dealers. Cancel any time before your next billing date.</p>
+        <p class="fine fine-annual">Annual plans are billed once a year at the monthly rate shown: Starter $2,268/year, Pro $4,548/year. Setup fee waived for early dealers.</p>
       </div>
     </section>
 
-    <section id="contact">
+    <section class="contact" id="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <div class="contact-panel">
-          <p class="eyebrow">Get started</p>
-          <h2>Book a call and we’ll show you ads of your cars</h2>
-          <p class="lede">Tell us about the lot. We’ll walk through the sample format, the plan that fits, and how monitoring works once you’re on board.</p>
-          <div class="contact-links">
-            <a class="btn btn-lg" href="mailto:info@lotreel.co">Email info@lotreel.co</a>
-            <a class="btn btn-ghost btn-lg" href="tel:+19493570289">Call (949) 357-0289</a>
-          </div>
+        <h2 id="contact-title">Book a call</h2>
+        <p class="contact-lede">Tell us about the lot. Before you sign anything, we’ll show you ads made from your own cars, then walk through the plan that fits and how we pick up new listings.</p>
+        <div class="reach">
+          <a href="mailto:info@lotreel.co"><span class="via">Email</span><span class="big">info@lotreel.co</span></a>
+          <a href="tel:+19493570289"><span class="via">Call</span><span class="big">(949) 357-0289</span></a>
         </div>
+        <footer class="site-foot">
+          <p>© LotReel</p>
+          <p><a href="https://lotreel.co">lotreel.co</a></p>
+        </footer>
       </div>
     </section>
   </main>
-
-  <footer>
-    <div class="wrap">
-      <div><span class="brand-mini">© LotReel</span> · <span role="img" aria-label="United States">🇺🇸</span></div>
-      <div><a href="https://lotreel.co">lotreel.co</a></div>
-    </div>
-  </footer>
 
   <script>
     (function () {
@@ -753,8 +629,8 @@
         if (!id) return;
         var frame = el.querySelector(".sample__media");
         if (!frame) return;
-        var cap = el.querySelector("figcaption");
-        var title = cap ? cap.childNodes[0].textContent.trim() : "Sample video";
+        var t = el.querySelector(".sample-title");
+        var title = t ? t.textContent.trim() : "Sample video";
         var iframe = document.createElement("iframe");
         iframe.src = "https://www.youtube.com/embed/" + encodeURIComponent(id);
         iframe.title = title;
