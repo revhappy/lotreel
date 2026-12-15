@@ -252,7 +252,7 @@
     .plan {
       display: grid; gap: 0.75rem 1.5rem;
       grid-template-columns: 1fr;
-      grid-template-areas: "name" "price" "limit" "list";
+      grid-template-areas: "name" "price" "limit" "list" "cta";
       padding-block: 1.75rem;
       border-top: 1px solid var(--hairline);
     }
@@ -272,7 +272,20 @@
     .amount-call { font-size: 1.3125rem; line-height: 1.2; }
     .then { margin-top: 0.4rem; font-size: 0.9375rem; color: var(--graphite); }
 
-    .plan-cta { grid-column: 1 / -1; margin-top: 0.5rem; }
+    .plan-cta { grid-area: cta; margin-top: 0.5rem; }
+    .plan-cta .btn { min-width: 10rem; }
+    .was { font-size: 0.6em; font-weight: 500; letter-spacing: 0; color: var(--graphite); margin-right: 0.2em; text-decoration-thickness: 0.08em; }
+    .intro-tag {
+      display: inline-block; margin-bottom: 0.55rem;
+      font-size: 0.75rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+      color: var(--chip); border: 1px solid var(--chip); border-radius: 999px;
+      padding: 0.15rem 0.6rem;
+    }
+    .sr {
+      position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0;
+      overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap;
+    }
+    .plan-call { margin-top: 0.6rem; font-size: 0.9375rem; color: var(--graphite); }
 
     .fine { margin-top: 1.5rem; max-width: 50rem; font-size: 0.9375rem; color: var(--graphite); }
 
@@ -315,7 +328,8 @@
         grid-template-columns: minmax(8rem, 1.1fr) minmax(12rem, 1.4fr) minmax(0, 2fr);
         grid-template-areas:
           "name price limit"
-          "name price list";
+          "name price list"
+          "cta cta cta";
         align-items: start;
         padding-block: 2rem;
       }
@@ -343,7 +357,9 @@
 
       .plan {
         grid-template-columns: minmax(0, 2.2fr) minmax(0, 3fr) minmax(0, 2.6fr) minmax(0, 3.6fr);
-        grid-template-areas: "name price limit list";
+        grid-template-areas:
+          "name price limit list"
+          "cta cta cta cta";
         padding-block: 2.25rem;
       }
       .plan-limit { padding-top: 0.35rem; }
@@ -456,7 +472,7 @@
           </li>
           <li>
             <h3>You post them</h3>
-            <p>Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and we re-render an ad when its price changes.</p>
+            <p>Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and on Pro and Group we re-render an ad when its price changes.</p>
           </li>
         </ol>
       </div>
@@ -531,27 +547,61 @@
         </div>
 
         <div class="plans">
-          <article class="plan" aria-labelledby="plan-lotreel">
-            <h3 class="plan-name" id="plan-lotreel">LotReel</h3>
+          <article class="plan" aria-labelledby="plan-starter">
+            <h3 class="plan-name" id="plan-starter">Starter</h3>
             <div class="plan-price">
-              <p class="amount">$189<small>/month</small></p>
+              <p class="intro-tag">Introductory offer</p>
+              <p class="amount"><s class="was"><span class="sr">Regular price </span>$299</s> $189<small>/month</small></p>
               <p class="then">Month to month, no contract</p>
             </div>
-            <p class="plan-limit">Video ads for your used inventory</p>
+            <p class="plan-limit">Up to 50 cars with live ads</p>
             <ul class="plan-list">
               <li>Vertical 9:16 and horizontal 16:9</li>
               <li>Voiceover, captions, on-screen price, miles and features</li>
               <li>New listings added automatically</li>
-              <li>Ads re-rendered when a listed price changes</li>
-              <li>No setup fee, no free trial</li>
             </ul>
             <p class="plan-cta">
-              <a class="btn" href="https://buy.stripe.com/eVq28q0Az7sR20rfOc0RG00">Start for $189/month</a>
+              <a class="btn" href="https://buy.stripe.com/eVq28q0Az7sR20rfOc0RG00">Start Starter</a>
             </p>
+          </article>
+
+          <article class="plan" aria-labelledby="plan-pro">
+            <h3 class="plan-name" id="plan-pro">Pro</h3>
+            <div class="plan-price">
+              <p class="intro-tag">Introductory offer</p>
+              <p class="amount"><s class="was"><span class="sr">Regular price </span>$599</s> $379<small>/month</small></p>
+              <p class="then">Month to month, no contract</p>
+            </div>
+            <p class="plan-limit">Up to 150 cars with live ads</p>
+            <ul class="plan-list">
+              <li>Everything in Starter</li>
+              <li>Automatic re-renders when a price changes</li>
+            </ul>
+            <p class="plan-cta">
+              <a class="btn" href="https://buy.stripe.com/9B6aEW975bJ7gVl6dC0RG01">Start Pro</a>
+            </p>
+          </article>
+
+          <article class="plan" aria-labelledby="plan-group">
+            <h3 class="plan-name" id="plan-group">Group</h3>
+            <div class="plan-price">
+              <p class="amount amount-call">Contact us for pricing</p>
+              <p class="then">Priced per rooftop</p>
+            </div>
+            <p class="plan-limit">Used inventory across rooftops</p>
+            <ul class="plan-list">
+              <li>Everything in Pro</li>
+              <li>Multiple rooftops, each with its own branding</li>
+              <li>Custom pricing for larger groups</li>
+            </ul>
+            <div class="plan-cta">
+              <p><a class="btn" href="mailto:info@lotreel.co?subject=LotReel%20Group%20plan">Contact us</a></p>
+              <p class="plan-call">Or call <a href="tel:+19493570289">(949) 357-0289</a></p>
+            </div>
           </article>
         </div>
 
-        <p class="fine">$189 a month, month to month, no contract. Billed monthly by card. No setup fee. No free trial. Cancel any time by email before your next billing date.</p>
+        <p class="fine">Introductory pricing. Month to month, no contract. Billed monthly by card. No setup fee. No free trial. Cancel any time by email before your next billing date.</p>
       </div>
     </section>
 
