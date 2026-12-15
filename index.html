@@ -272,13 +272,10 @@
     .amount-call { font-size: 1.3125rem; line-height: 1.2; }
     .then { margin-top: 0.4rem; font-size: 0.9375rem; color: var(--graphite); }
 
+    .plan-cta { grid-column: 1 / -1; margin-top: 0.5rem; }
+
     .fine { margin-top: 1.5rem; max-width: 50rem; font-size: 0.9375rem; color: var(--graphite); }
 
-    .price-annual, .fine-annual { display: none; }
-    .billing-switch:has(#billing-annual:checked) .price-monthly,
-    .billing-switch:has(#billing-annual:checked) .fine-monthly { display: none; }
-    .billing-switch:has(#billing-annual:checked) .price-annual,
-    .billing-switch:has(#billing-annual:checked) .fine-annual { display: block; }
 
     /* Contact: the one dark moment */
     .contact {
@@ -459,7 +456,7 @@
           </li>
           <li>
             <h3>You post them</h3>
-            <p>Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and on Pro and Group we re-render an ad when its price changes.</p>
+            <p>Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and we re-render an ad when its price changes.</p>
           </li>
         </ol>
       </div>
@@ -525,78 +522,36 @@
     </section>
 
     <section class="band band-floor" id="pricing" aria-labelledby="pricing-title">
-      <div class="wrap billing-switch">
+      <div class="wrap">
         <div class="pricing-head">
           <div>
             <h2 id="pricing-title">Pricing</h2>
-            <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots. Monthly plans have no contract.</p>
-          </div>
-          <div class="billing" role="radiogroup" aria-label="Billing period">
-            <input type="radio" name="billing" id="billing-monthly" checked>
-            <label for="billing-monthly">Monthly</label>
-            <input type="radio" name="billing" id="billing-annual">
-            <label for="billing-annual">Annual</label>
+            <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots. Month to month, no contract.</p>
           </div>
         </div>
 
         <div class="plans">
-          <article class="plan" aria-labelledby="plan-starter">
-            <h3 class="plan-name" id="plan-starter">Starter</h3>
+          <article class="plan" aria-labelledby="plan-lotreel">
+            <h3 class="plan-name" id="plan-lotreel">LotReel</h3>
             <div class="plan-price">
-              <div class="price-monthly">
-                <p class="amount">$189 <small>first month</small></p>
-                <p class="then">then $299/month</p>
-              </div>
-              <div class="price-annual">
-                <p class="amount">$189<small>/mo</small></p>
-                <p class="then">billed annually $2,268</p>
-              </div>
+              <p class="amount">$189<small>/month</small></p>
+              <p class="then">Month to month, no contract</p>
             </div>
-            <p class="plan-limit">Up to 50 cars with live ads</p>
+            <p class="plan-limit">Video ads for your used inventory</p>
             <ul class="plan-list">
               <li>Vertical 9:16 and horizontal 16:9</li>
               <li>Voiceover, captions, on-screen price, miles and features</li>
               <li>New listings added automatically</li>
+              <li>Ads re-rendered when a listed price changes</li>
+              <li>No setup fee, no free trial</li>
             </ul>
-          </article>
-
-          <article class="plan" aria-labelledby="plan-pro">
-            <h3 class="plan-name" id="plan-pro">Pro</h3>
-            <div class="plan-price">
-              <div class="price-monthly">
-                <p class="amount">$379 <small>first month</small></p>
-                <p class="then">then $599/month</p>
-              </div>
-              <div class="price-annual">
-                <p class="amount">$379<small>/mo</small></p>
-                <p class="then">billed annually $4,548</p>
-              </div>
-            </div>
-            <p class="plan-limit">Up to 150 cars with live ads</p>
-            <ul class="plan-list">
-              <li>Everything in Starter</li>
-              <li>Automatic re-renders when prices change</li>
-              <li>Built for stores that turn inventory weekly</li>
-            </ul>
-          </article>
-
-          <article class="plan" aria-labelledby="plan-group">
-            <h3 class="plan-name" id="plan-group">Group</h3>
-            <div class="plan-price">
-              <p class="amount amount-call">Call for group pricing</p>
-              <p class="then">Per rooftop</p>
-            </div>
-            <p class="plan-limit">Used inventory across rooftops</p>
-            <ul class="plan-list">
-              <li>Everything in Pro</li>
-              <li>Multiple rooftops, each with its own branding</li>
-              <li>Custom pricing for larger groups</li>
-            </ul>
+            <p class="plan-cta">
+              <a class="btn" href="https://buy.stripe.com/eVq28q0Az7sR20rfOc0RG00">Start for $189/month</a>
+            </p>
           </article>
         </div>
 
-        <p class="fine fine-monthly">Promotional first-month pricing: Starter $189 and Pro $379 for your first month, then the regular $299 or $599 per month, billed automatically each month. Month-to-month. No contract. Setup fee waived for early dealers. Cancel any time before your next billing date.</p>
-        <p class="fine fine-annual">Annual plans are billed once a year at the monthly rate shown: Starter $2,268/year, Pro $4,548/year. Setup fee waived for early dealers.</p>
+        <p class="fine">$189 a month, month to month, no contract. Billed monthly by card. No setup fee. No free trial. Cancel any time by email before your next billing date.</p>
       </div>
     </section>
 
@@ -618,12 +573,6 @@
 
   <script>
     (function () {
-      try {
-        if (new URLSearchParams(location.search).get("billing") === "annual") {
-          var annual = document.getElementById("billing-annual");
-          if (annual) annual.checked = true;
-        }
-      } catch (e) {}
       document.querySelectorAll("[data-youtube-id]").forEach(function (el) {
         var id = (el.getAttribute("data-youtube-id") || "").trim();
         if (!id) return;
