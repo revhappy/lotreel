@@ -70,11 +70,11 @@ figcaption{margin-top:.75rem;font-size:.9375rem;line-height:1.4}
       <h2>Horizontal 16:9</h2>
       <div class="grid grid-land">
         <figure class="land">
-          <div class="sample__media"><video controls playsinline preload="metadata" poster="2019-honda-accord-exl-cvt-ase_16x9.jpg"><source src="2019-honda-accord-exl-cvt-ase_16x9.mp4" type="video/mp4"></video></div>
+          <div class="sample__media"><video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/auto-sensation-22dd07/2019-honda-accord-exl-cvt-ase_16x9.jpg"><source src="https://media.lotreel.co/previews/auto-sensation-22dd07/2019-honda-accord-exl-cvt-ase_16x9.mp4" type="video/mp4"></video></div>
           <figcaption><span class="sample-title">2019 Honda Accord EX-L</span><span class="sample-meta">Horizontal 16:9</span></figcaption>
         </figure>
         <figure class="land">
-          <div class="sample__media"><video controls playsinline preload="metadata" poster="2017-bmw-3series-340i-sedan-ase_16x9.jpg"><source src="2017-bmw-3series-340i-sedan-ase_16x9.mp4" type="video/mp4"></video></div>
+          <div class="sample__media"><video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/auto-sensation-22dd07/2017-bmw-3series-340i-sedan-ase_16x9.jpg"><source src="https://media.lotreel.co/previews/auto-sensation-22dd07/2017-bmw-3series-340i-sedan-ase_16x9.mp4" type="video/mp4"></video></div>
           <figcaption><span class="sample-title">2017 BMW 3-Series 340i Sedan</span><span class="sample-meta">Horizontal 16:9</span></figcaption>
         </figure>
       </div>
@@ -83,11 +83,11 @@ figcaption{margin-top:.75rem;font-size:.9375rem;line-height:1.4}
       <h2>Vertical 9:16</h2>
       <div class="grid grid-port">
         <figure class="port">
-          <div class="sample__media"><video controls playsinline preload="metadata" poster="2019-honda-accord-exl-cvt-ase_9x16.jpg"><source src="2019-honda-accord-exl-cvt-ase_9x16.mp4" type="video/mp4"></video></div>
+          <div class="sample__media"><video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/auto-sensation-22dd07/2019-honda-accord-exl-cvt-ase_9x16.jpg"><source src="https://media.lotreel.co/previews/auto-sensation-22dd07/2019-honda-accord-exl-cvt-ase_9x16.mp4" type="video/mp4"></video></div>
           <figcaption><span class="sample-title">2019 Honda Accord EX-L</span><span class="sample-meta">Vertical 9:16</span></figcaption>
         </figure>
         <figure class="port">
-          <div class="sample__media"><video controls playsinline preload="metadata" poster="2017-bmw-3series-340i-sedan-ase_9x16.jpg"><source src="2017-bmw-3series-340i-sedan-ase_9x16.mp4" type="video/mp4"></video></div>
+          <div class="sample__media"><video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/auto-sensation-22dd07/2017-bmw-3series-340i-sedan-ase_9x16.jpg"><source src="https://media.lotreel.co/previews/auto-sensation-22dd07/2017-bmw-3series-340i-sedan-ase_9x16.mp4" type="video/mp4"></video></div>
           <figcaption><span class="sample-title">2017 BMW 3-Series 340i Sedan</span><span class="sample-meta">Vertical 9:16</span></figcaption>
         </figure>
       </div>
@@ -102,5 +102,42 @@ figcaption{margin-top:.75rem;font-size:.9375rem;line-height:1.4}
     </div></section>
   </main>
   <footer class="wrap site-foot"><p>&copy; LotReel</p><p><a href="https://lotreel.co">lotreel.co</a></p></footer>
+<!-- lotreel-preview-tracker -->
+<script>
+(function(){
+  var API = "https://api.lotreel.co/public/track";
+  var DEALER = "auto-sensation";
+  function send(ev, extra) {
+    var payload = Object.assign({ dealer: DEALER, source: "preview", event: ev, page_url: location.href }, extra || {});
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API, new Blob([JSON.stringify(payload)], { type: "text/plain" }));
+        return;
+      }
+    } catch (e) {}
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(function(){});
+  }
+  send("page_view");
+  document.querySelectorAll("video").forEach(function(v) {
+    var srcEl = v.querySelector("source");
+    var src = (srcEl && srcEl.getAttribute("src")) || v.currentSrc || "";
+    var aspect = src.indexOf("9x16") !== -1 ? "9x16" : (src.indexOf("16x9") !== -1 ? "16x9" : "");
+    var fig = v.closest("figure");
+    var titleEl = fig && fig.querySelector(".sample-title");
+    var car = titleEl ? titleEl.textContent.trim() : src.split("/").pop();
+    var played = false, completed = false;
+    v.addEventListener("play", function() {
+      if (!played) { played = true; send("video_play", { car: car, aspect: aspect }); }
+    });
+    v.addEventListener("timeupdate", function() {
+      if (!completed && v.duration > 0 && v.currentTime / v.duration >= 0.75) {
+        completed = true;
+        send("video_complete", { car: car, aspect: aspect });
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>

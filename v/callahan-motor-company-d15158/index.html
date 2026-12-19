@@ -64,18 +64,18 @@ footer{padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem;text-align:cen
       <h2>2024 Ford Expedition XLT</h2>
       <div class="videos">
         <div class="vid w"><div class="label">Full-width 16:9</div>
-          <video controls playsinline preload="metadata" poster="2024-ford-expedition-xlt-cmc_16x9.jpg"><source src="2024-ford-expedition-xlt-cmc_16x9.mp4" type="video/mp4"></video></div>
+          <video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/callahan-motor-company-d15158/2024-ford-expedition-xlt-cmc_16x9.jpg"><source src="https://media.lotreel.co/previews/callahan-motor-company-d15158/2024-ford-expedition-xlt-cmc_16x9.mp4" type="video/mp4"></video></div>
         <div class="vid v"><div class="label">Vertical 9:16</div>
-          <video controls playsinline preload="metadata" poster="2024-ford-expedition-xlt-cmc_9x16.jpg"><source src="2024-ford-expedition-xlt-cmc_9x16.mp4" type="video/mp4"></video></div>
+          <video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/callahan-motor-company-d15158/2024-ford-expedition-xlt-cmc_9x16.jpg"><source src="https://media.lotreel.co/previews/callahan-motor-company-d15158/2024-ford-expedition-xlt-cmc_9x16.mp4" type="video/mp4"></video></div>
       </div>
     </section>
     <section class="car">
       <h2>2023 BMW X3 sDrive30i</h2>
       <div class="videos">
         <div class="vid w"><div class="label">Full-width 16:9</div>
-          <video controls playsinline preload="metadata" poster="2023-bmw-x3-sdrive30i-cmc_16x9.jpg"><source src="2023-bmw-x3-sdrive30i-cmc_16x9.mp4" type="video/mp4"></video></div>
+          <video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/callahan-motor-company-d15158/2023-bmw-x3-sdrive30i-cmc_16x9.jpg"><source src="https://media.lotreel.co/previews/callahan-motor-company-d15158/2023-bmw-x3-sdrive30i-cmc_16x9.mp4" type="video/mp4"></video></div>
         <div class="vid v"><div class="label">Vertical 9:16</div>
-          <video controls playsinline preload="metadata" poster="2023-bmw-x3-sdrive30i-cmc_9x16.jpg"><source src="2023-bmw-x3-sdrive30i-cmc_9x16.mp4" type="video/mp4"></video></div>
+          <video controls playsinline preload="metadata" poster="https://media.lotreel.co/previews/callahan-motor-company-d15158/2023-bmw-x3-sdrive30i-cmc_9x16.jpg"><source src="https://media.lotreel.co/previews/callahan-motor-company-d15158/2023-bmw-x3-sdrive30i-cmc_9x16.mp4" type="video/mp4"></video></div>
       </div>
     </section>
 
@@ -86,5 +86,42 @@ footer{padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem;text-align:cen
     </section>
   </main>
   <footer>&copy; 2026 LotReel &middot; Video ads for your used-car inventory</footer>
+<!-- lotreel-preview-tracker -->
+<script>
+(function(){
+  var API = "https://api.lotreel.co/public/track";
+  var DEALER = "callahan-motor-company";
+  function send(ev, extra) {
+    var payload = Object.assign({ dealer: DEALER, source: "preview", event: ev, page_url: location.href }, extra || {});
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API, new Blob([JSON.stringify(payload)], { type: "text/plain" }));
+        return;
+      }
+    } catch (e) {}
+    fetch(API, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload), keepalive: true }).catch(function(){});
+  }
+  send("page_view");
+  document.querySelectorAll("video").forEach(function(v) {
+    var srcEl = v.querySelector("source");
+    var src = (srcEl && srcEl.getAttribute("src")) || v.currentSrc || "";
+    var aspect = src.indexOf("9x16") !== -1 ? "9x16" : (src.indexOf("16x9") !== -1 ? "16x9" : "");
+    var fig = v.closest("figure");
+    var titleEl = fig && fig.querySelector(".sample-title");
+    var car = titleEl ? titleEl.textContent.trim() : src.split("/").pop();
+    var played = false, completed = false;
+    v.addEventListener("play", function() {
+      if (!played) { played = true; send("video_play", { car: car, aspect: aspect }); }
+    });
+    v.addEventListener("timeupdate", function() {
+      if (!completed && v.duration > 0 && v.currentTime / v.duration >= 0.75) {
+        completed = true;
+        send("video_complete", { car: car, aspect: aspect });
+      }
+    });
+  });
+})();
+</script>
+
 </body>
 </html>
