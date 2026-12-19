@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Vehicle Video | LotReel</title>
+  <meta name="theme-color" content="#1e2124">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <style>
+:root{
+  --bg:#141618;
+  --surface:#1e2124;
+  --ink:#f5f6f7;
+  --muted:#a6acb3;
+  --border:#2f3439;
+  --chip:#0b6fb8;
+  --font:"Archivo","Helvetica Neue",Arial,sans-serif;
+}
+*,*::before,*::after{box-sizing:border-box}
+body,h1,p{margin:0;padding:0}
+html,body{background:var(--bg);color:var(--ink);font-family:var(--font);-webkit-font-smoothing:antialiased}
+.shell{max-width:720px;margin:0 auto;padding:1rem 1rem 2.5rem;min-height:100svh;display:flex;flex-direction:column}
+.top{display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding-bottom:.85rem}
+.dealer-name{font-weight:700;font-size:1rem;letter-spacing:-.01em}
+.dealer-loc{font-size:.82rem;color:var(--muted)}
+.aspect-pills{display:inline-flex;background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:2px;gap:2px}
+.aspect-pills button{
+  border:0;background:transparent;color:var(--muted);font:inherit;font-size:.75rem;font-weight:700;
+  padding:.25rem .6rem;border-radius:999px;cursor:pointer;
+}
+.aspect-pills button.active{background:#fff;color:#111}
+
+.stage{
+  background:#000;border-radius:10px;overflow:hidden;border:1px solid var(--border);
+  box-shadow:0 20px 50px -20px rgba(0,0,0,.8);margin-inline:auto;width:100%;
+}
+.stage.portrait{max-width:390px;aspect-ratio:9/16}
+.stage.landscape{aspect-ratio:16/9}
+.stage video{width:100%;height:100%;object-fit:contain;display:block;background:#000}
+
+.card{
+  margin-top:1rem;background:var(--surface);border:1px solid var(--border);
+  border-radius:10px;padding:1.15rem;
+}
+h1{font-stretch:115%;font-size:clamp(1.3rem,4vw,1.75rem);line-height:1.15;letter-spacing:-.02em}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin-top:.55rem;align-items:baseline}
+.price{font-size:1.35rem;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+.miles{font-size:.95rem;color:var(--muted)}
+.ids{margin-top:.5rem;font-size:.78rem;color:var(--muted);font-family:ui-monospace,SFMono-Regular,Menlo,monospace}
+.sold-banner{
+  margin-top:.75rem;background:#3a1919;border:1px solid #7f2929;color:#ffd5d5;
+  padding:.6rem .8rem;border-radius:6px;font-size:.875rem;font-weight:600;
+}
+.cta-row{display:grid;grid-template-columns:1fr;gap:.6rem;margin-top:1rem}
+@media(min-width:520px){.cta-row.two{grid-template-columns:1fr 1fr}}
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;min-height:3rem;
+  padding:.75rem 1rem;border-radius:7px;font-weight:700;font-size:.95rem;
+  text-decoration:none;text-align:center;
+}
+.btn-primary{background:var(--chip);color:#fff}
+.btn-secondary{background:transparent;color:#fff;border:1px solid var(--border)}
+.foot{margin-top:auto;padding-top:1.75rem;text-align:center;font-size:.78rem;color:var(--muted)}
+.foot a{color:var(--muted);text-decoration:none}
+.msg{text-align:center;padding:3rem 1rem;color:var(--muted)}
+  </style>
+</head>
+<body>
+  <main class="shell" id="app">
+    <div class="msg">Loading vehicle video…</div>
+  </main>
+
+<script>
+(function () {
+  var params = new URLSearchParams(location.search);
+  var API_BASE = (params.get("api") || "https://api.lotreel.co").replace(/\/$/, "");
+  var DEALER = (params.get("dealer") || "").trim().toLowerCase();
+  var VEHICLE_KEY = (params.get("v") || params.get("vin") || "").trim();
+  var IS_DEMO = params.get("demo") === "1";
+
+  var app = document.getElementById("app");
+
+  function esc(s) {
+    return String(s == null ? "" : s)
+      .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function track(dealerSlug, vin, ev, aspect) {
+    if (IS_DEMO) return;
+    var payload = { dealer: dealerSlug, vin: vin || "", source: "share", event: ev, aspect: aspect || "", page_url: location.href };
+    try {
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(API_BASE + "/public/track", new Blob([JSON.stringify(payload)], { type: "text/plain" }));
+        return;
+      }
+    } catch (e) {}
+    fetch(API_BASE + "/public/track", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload),
+      keepalive: true
+    }).catch(function () {});
+  }
+
+  function demoData() {
+    var origin = location.origin.replace(/\/$/, "");
+    return {
+      dealer: { slug: "harborline-motors", name: "Harborline Motors", phone: "(949) 555-0170", city: "Newport Beach", state: "CA", accent_color: "#0b6fb8" },
+      vehicle: {
+        vin: "4T1K61AK8SU123456",
+        stock: "HL2501",
+        title: "2025 Toyota Camry XSE",
+        price_display: "$34,995",
+        mileage: 11240,
+        vdp_url: "https://lotreel.co/#samples",
+        r2_9x16_url: origin + "/media/camry-9x16.mp4",
+        r2_16x9_url: origin + "/media/cx5-16x9.mp4",
+        r2_poster_url: origin + "/media/sorento-9x16.jpg",
+        status: "active"
+      }
+    };
+  }
+
+  function render(dealer, v) {
+    if (dealer.accent_color) document.documentElement.style.setProperty("--chip", dealer.accent_color);
+    document.title = v.title + " | " + dealer.name;
+
+    var isMobile = window.innerWidth < 680;
+    var has9 = Boolean(v.r2_9x16_url);
+    var has16 = Boolean(v.r2_16x9_url);
+    var aspect = (isMobile && has9) || !has16 ? "9x16" : "16x9";
+    var videoUrl = aspect === "9x16" ? v.r2_9x16_url : v.r2_16x9_url;
+    var telHref = dealer.phone ? "tel:" + dealer.phone.replace(/[^+\d]/g, "") : "";
+    var miles = v.mileage ? Number(v.mileage).toLocaleString("en-US") + " miles" : "";
+    var loc = [dealer.city, dealer.state].filter(Boolean).join(", ");
+
+    app.innerHTML =
+      '<header class="top">' +
+        '<div><div class="dealer-name">' + esc(dealer.name) + '</div>' + (loc ? '<div class="dealer-loc">' + esc(loc) + "</div>" : "") + "</div>" +
+        (has9 && has16
+          ? '<div class="aspect-pills">' +
+              '<button type="button" data-asp="9x16" class="' + (aspect === "9x16" ? "active" : "") + '">Vertical</button>' +
+              '<button type="button" data-asp="16x9" class="' + (aspect === "16x9" ? "active" : "") + '">Wide</button>' +
+            "</div>"
+          : "") +
+      "</header>" +
+      '<div class="stage ' + (aspect === "9x16" ? "portrait" : "landscape") + '" id="stage">' +
+        '<video id="player" controls playsinline preload="metadata"' + (v.r2_poster_url ? ' poster="' + esc(v.r2_poster_url) + '"' : "") + '>' +
+          '<source src="' + esc(videoUrl) + '" type="video/mp4">' +
+        "</video>" +
+      "</div>" +
+      '<section class="card">' +
+        "<h1>" + esc(v.title) + "</h1>" +
+        '<div class="meta">' +
+          '<span class="price">' + esc(v.price_display || "Call for price") + "</span>" +
+          (miles ? '<span class="miles">' + esc(miles) + "</span>" : "") +
+        "</div>" +
+        '<div class="ids">' +
+          (v.stock ? "Stock #" + esc(v.stock) + " &middot; " : "") +
+          (v.vin ? "VIN " + esc(v.vin) : "") +
+        "</div>" +
+        (v.status !== "active" ? '<div class="sold-banner">This vehicle has recently been marked sold. Contact the dealership for similar vehicles in stock.</div>' : "") +
+        '<div class="cta-row' + (telHref && v.vdp_url ? " two" : "") + '">' +
+          (telHref ? '<a class="btn btn-primary" id="btnCall" href="' + esc(telHref) + '">Call or Text ' + esc(dealer.phone) + "</a>" : "") +
+          (v.vdp_url ? '<a class="btn btn-secondary" id="btnVdp" href="' + esc(v.vdp_url) + '" target="_blank" rel="noopener">View Full Listing</a>' : "") +
+        "</div>" +
+      "</section>" +
+      '<footer class="foot">Video powered by <a href="https://lotreel.co" target="_blank" rel="noopener">LotReel</a></footer>';
+
+    var player = document.getElementById("player");
+    var stage = document.getElementById("stage");
+    var played = false, completed = false;
+
+    track(dealer.slug, v.vin, "page_view", aspect);
+
+    player.addEventListener("play", function () {
+      if (!played) { played = true; track(dealer.slug, v.vin, "video_play", aspect); }
+    });
+    player.addEventListener("timeupdate", function () {
+      if (!completed && player.duration > 0 && player.currentTime / player.duration >= 0.75) {
+        completed = true;
+        track(dealer.slug, v.vin, "video_complete", aspect);
+      }
+    });
+
+    app.querySelectorAll("[data-asp]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        aspect = btn.getAttribute("data-asp");
+        var next = aspect === "9x16" ? v.r2_9x16_url : v.r2_16x9_url;
+        stage.className = "stage " + (aspect === "9x16" ? "portrait" : "landscape");
+        app.querySelectorAll("[data-asp]").forEach(function (b) { b.classList.toggle("active", b === btn); });
+        player.pause();
+        player.querySelector("source").src = next;
+        player.load();
+      });
+    });
+
+    var callBtn = document.getElementById("btnCall");
+    if (callBtn) callBtn.addEventListener("click", function () { track(dealer.slug, v.vin, "cta_click", aspect); });
+  }
+
+  async function init() {
+    if (IS_DEMO) {
+      var d = demoData();
+      render(d.dealer, d.vehicle);
+      return;
+    }
+    if (!DEALER || !VEHICLE_KEY) {
+      app.innerHTML = '<div class="msg">Vehicle link incomplete. Add ?demo=1 to preview.</div>';
+      return;
+    }
+    try {
+      var res = await fetch(API_BASE + "/public/car/" + encodeURIComponent(DEALER) + "/" + encodeURIComponent(VEHICLE_KEY));
+      if (!res.ok) {
+        app.innerHTML = '<div class="msg">This vehicle video is no longer available.</div>';
+        return;
+      }
+      var data = await res.json();
+      render(data.dealer, data.vehicle);
+    } catch (e) {
+      app.innerHTML = '<div class="msg">Could not load vehicle video right now.</div>';
+    }
+  }
+
+  init();
+})();
+</script>
+</body>
+</html>
