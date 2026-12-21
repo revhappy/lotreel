@@ -1,28 +1,41 @@
 /**
- * LotReel 1-Line VDP Website Embed (v1.0)
+ * LotReel 1-Line VDP Website Embed (v1.1)
  *
- * Usage on any dealer website (header/footer or Google Tag Manager):
+ * Preferred per-dealer install (remotely configurable without re-editing dealer site):
+ *   <script src="https://lotreel.co/embeds/the-trading-post/embed.js" async></script>
+ *
+ * Direct universal install:
  *   <script src="https://lotreel.co/embed.js" data-dealer="the-trading-post" async></script>
  *
- * Optional attributes:
- *   data-position="bottom-right" | "bottom-left"
- *   data-vin="1HGCM82633A123456"   (override auto-detection)
- *   data-api="https://api.lotreel.co"
+ * Optional attributes / window.__LOTREEL_EMBED_CONFIG__ keys:
+ *   position / data-position = "bottom-right" | "bottom-left"
+ *   offset   / data-offset   = bottom offset in px (e.g. "88" to float above a chat bubble)
+ *   label    / data-label    = pill button text (default "Watch Video")
+ *   vin      / data-vin      = explicit VIN override
+ *   api      / data-api      = API origin override (default "https://api.lotreel.co")
  */
 (function () {
   "use strict";
 
+  var cfg = window.__LOTREEL_EMBED_CONFIG__ || {};
   var scriptEl =
     document.currentScript ||
     document.querySelector('script[src*="lotreel.co/embed.js"],script[data-dealer]');
-  if (!scriptEl) return;
 
-  var DEALER = (scriptEl.getAttribute("data-dealer") || "").trim().toLowerCase();
+  function readOpt(attr, key, fallback) {
+    if (scriptEl && scriptEl.getAttribute(attr)) return scriptEl.getAttribute(attr);
+    if (cfg[key] !== undefined && cfg[key] !== null && cfg[key] !== "") return String(cfg[key]);
+    return fallback;
+  }
+
+  var DEALER = readOpt("data-dealer", "dealer", "").trim().toLowerCase();
   if (!DEALER) return;
 
-  var API_BASE = (scriptEl.getAttribute("data-api") || "https://api.lotreel.co").replace(/\/$/, "");
-  var POSITION = (scriptEl.getAttribute("data-position") || "bottom-right").toLowerCase();
-  var EXPLICIT_VIN = (scriptEl.getAttribute("data-vin") || "").trim().toUpperCase();
+  var API_BASE = readOpt("data-api", "api", "https://api.lotreel.co").replace(/\/$/, "");
+  var POSITION = readOpt("data-position", "position", "bottom-right").toLowerCase();
+  var BOTTOM_OFFSET = Math.max(8, parseInt(readOpt("data-offset", "offset", "20"), 10) || 20);
+  var PILL_LABEL = readOpt("data-label", "label", "Watch Video").trim() || "Watch Video";
+  var EXPLICIT_VIN = readOpt("data-vin", "vin", "").trim().toUpperCase();
 
   var VIN_RE = /\b[A-HJ-NPR-Z0-9]{17}\b/i;
 
@@ -156,7 +169,7 @@
     style.textContent =
       ":host{all:initial;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}" +
       ".lr-pill{" +
-        "position:fixed;bottom:20px;" + sideCss + "z-index:2147483000;" +
+        "position:fixed;bottom:" + BOTTOM_OFFSET + "px;" + sideCss + "z-index:2147483000;" +
         "display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;" +
         "background:#1e2124;color:#fff;border:1px solid rgba(255,255,255,.16);" +
         "border-radius:999px;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.35);" +
@@ -187,14 +200,14 @@
     var pill = document.createElement("button");
     pill.type = "button";
     pill.className = "lr-pill";
-    pill.setAttribute("aria-label", "Watch vehicle video for " + (data.title || "this vehicle"));
+    pill.setAttribute("aria-label", PILL_LABEL + " for " + (data.title || "this vehicle"));
     pill.innerHTML =
       '<span class="lr-thumb">' +
         (data.poster ? '<img src="' + data.poster.replace(/"/g, "&quot;") + '" alt="">' : "") +
         '<span class="lr-play-dot"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>' +
       "</span>" +
       '<span class="lr-txt">' +
-        '<span class="lr-lbl">Watch Video</span>' +
+        '<span class="lr-lbl">' + PILL_LABEL.replace(/</g, "&lt;") + "</span>" +
         '<span class="lr-sub">' + (data.title || "Vehicle overview").replace(/</g, "&lt;") + "</span>" +
       "</span>";
 
@@ -274,8 +287,20 @@
     }
   }
 
+  function unmountWidget() {
+    var existing = document.getElementById("lotreel-vdp-host");
+    if (existing && existing.parentNode) existing.parentNode.removeChild(existing);
+  }
+
+  var lastCheckedKey = "";
+
   function boot() {
     var ids = detectVehicleIds();
+    var key = location.href + "|" + ids.vin + "|" + ids.stock;
+    if (key === lastCheckedKey) return;
+    lastCheckedKey = key;
+
+    unmountWidget();
     if (!ids.vin && !ids.stock) return;
 
     var qs =
@@ -298,9 +323,36 @@
       });
   }
 
-  if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", boot);
-  } else {
+  // Watch for client-side SPA route changes (React/Next.js/Dealer.com/DealerInspire sites)
+  function watchSpa() {
+    var lastHref = location.href;
+    function onRouteChange() {
+      if (location.href !== lastHref) {
+        lastHref = location.href;
+        setTimeout(boot, 500);
+      }
+    }
+    window.addEventListener("popstate", onRouteChange);
+    ["pushState", "replaceState"].forEach(function (fn) {
+      if (history && typeof history[fn] === "function") {
+        var orig = history[fn];
+        history[fn] = function () {
+          var ret = orig.apply(this, arguments);
+          onRouteChange();
+          return ret;
+        };
+      }
+    });
+  }
+
+  function start() {
     boot();
+    watchSpa();
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start);
+  } else {
+    start();
   }
 })();

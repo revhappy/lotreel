@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "updated_at": "2026-12-21T02:08:37Z",
+  "dealers": {
+    "the-trading-post": {
+      "slug": "the-trading-post",
+      "name": "The Trading Post",
+      "platform": "carsforsale",
+      "position": "bottom-right",
+      "offset": 20,
+      "label": "Watch Video",
+      "api": "https://api.lotreel.co",
+      "sample_vin": "1C6JJTBGXLL145098",
+      "sample_title": "2020 Jeep Gladiator",
+      "sample_price": "9,995",
+      "preview_dealer": "the-trading-post-test",
+      "updated_at": "2026-12-21T02:08:37Z"
+    }
+  }
+}
