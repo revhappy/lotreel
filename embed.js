@@ -37,6 +37,10 @@
   var PILL_LABEL = readOpt("data-label", "label", "Watch Video").trim() || "Watch Video";
   var EXPLICIT_VIN = readOpt("data-vin", "vin", "").trim().toUpperCase();
 
+  var HAS_EXPLICIT_POS = Boolean((scriptEl && scriptEl.getAttribute("data-position")) || cfg.position);
+  var HAS_EXPLICIT_OFFSET = Boolean((scriptEl && scriptEl.getAttribute("data-offset")) || (cfg.offset !== undefined && cfg.offset !== null && cfg.offset !== ""));
+  var HAS_EXPLICIT_LABEL = Boolean((scriptEl && scriptEl.getAttribute("data-label")) || cfg.label);
+
   var VIN_RE = /\b[A-HJ-NPR-Z0-9]{17}\b/i;
 
   function isValidVin(candidate) {
@@ -162,14 +166,17 @@
     var shadow = host.attachShadow({ mode: "open" });
 
     var accent = data.accent_color || "#0b6fb8";
-    var sideCss = POSITION === "bottom-left" ? "left:20px;" : "right:20px;";
+    var effPos = (!HAS_EXPLICIT_POS && data.embed_position) ? String(data.embed_position).toLowerCase() : POSITION;
+    var effOffset = (!HAS_EXPLICIT_OFFSET && data.embed_offset) ? (Math.max(8, parseInt(data.embed_offset, 10) || 20)) : BOTTOM_OFFSET;
+    var effLabel = (!HAS_EXPLICIT_LABEL && data.embed_label) ? String(data.embed_label).trim() : PILL_LABEL;
+    var sideCss = effPos === "bottom-left" ? "left:20px;" : "right:20px;";
     var telHref = data.dealer_phone ? "tel:" + data.dealer_phone.replace(/[^+\d]/g, "") : "";
 
     var style = document.createElement("style");
     style.textContent =
       ":host{all:initial;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}" +
       ".lr-pill{" +
-        "position:fixed;bottom:" + BOTTOM_OFFSET + "px;" + sideCss + "z-index:2147483000;" +
+        "position:fixed;bottom:" + effOffset + "px;" + sideCss + "z-index:2147483000;" +
         "display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;" +
         "background:#1e2124;color:#fff;border:1px solid rgba(255,255,255,.16);" +
         "border-radius:999px;cursor:pointer;box-shadow:0 12px 32px rgba(0,0,0,.35);" +
@@ -200,14 +207,14 @@
     var pill = document.createElement("button");
     pill.type = "button";
     pill.className = "lr-pill";
-    pill.setAttribute("aria-label", PILL_LABEL + " for " + (data.title || "this vehicle"));
+    pill.setAttribute("aria-label", effLabel + " for " + (data.title || "this vehicle"));
     pill.innerHTML =
       '<span class="lr-thumb">' +
         (data.poster ? '<img src="' + data.poster.replace(/"/g, "&quot;") + '" alt="">' : "") +
         '<span class="lr-play-dot"><svg viewBox="0 0 24 24"><polygon points="6,4 20,12 6,20"></polygon></svg></span>' +
       "</span>" +
       '<span class="lr-txt">' +
-        '<span class="lr-lbl">' + PILL_LABEL.replace(/</g, "&lt;") + "</span>" +
+        '<span class="lr-lbl">' + effLabel.replace(/</g, "&lt;") + "</span>" +
         '<span class="lr-sub">' + (data.title || "Vehicle overview").replace(/</g, "&lt;") + "</span>" +
       "</span>";
 

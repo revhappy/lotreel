@@ -2,4 +2,5 @@ User-agent: *
 Disallow: /v/
 Disallow: /d/
 Disallow: /c/
+Disallow: /admin/
 

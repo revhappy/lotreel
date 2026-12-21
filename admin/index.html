@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>LotReel Admin — Dealers &amp; VDP Embeds</title>
+  <style>
+    :root {
+      --bg: #0c1017;
+      --panel: #141a24;
+      --panel-2: #1b2330;
+      --border: rgba(255,255,255,.1);
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --accent: #0ea5e9;
+      --accent-hover: #0284c7;
+      --green: #22c55e;
+      --amber: #f59e0b;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+    header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 18px; letter-spacing: -.02em; }
+    .brand span.pill { font-size: 11px; font-weight: 700; text-transform: uppercase; background: rgba(14,165,233,.18); color: #38bdf8; padding: 3px 8px; border-radius: 999px; }
+    .wrap { max-width: 1260px; margin: 0 auto; padding: 24px 20px 64px; }
+    .login-box {
+      max-width: 440px;
+      margin: 72px auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,.45);
+    }
+    .login-box h1 { margin: 0 0 8px; font-size: 20px; }
+    .login-box p { margin: 0 0 18px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+    .grid {
+      display: grid;
+      grid-template-columns: 390px 1fr;
+      gap: 22px;
+      align-items: start;
+    }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+    }
+    .card h2 { margin: 0 0 4px; font-size: 17px; }
+    .card .sub { margin: 0 0 16px; color: var(--muted); font-size: 13px; }
+    label { display: block; font-size: 12px; font-weight: 600; color: #cbd5e1; margin: 12px 0 5px; }
+    input, select, textarea {
+      width: 100%;
+      background: #0b0f16;
+      color: var(--text);
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 8px;
+      padding: 9px 11px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .row2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .row3 { display: grid; grid-template-columns: 1fr 90px 90px; gap: 10px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 14px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      transition: background .15s, border-color .15s;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-ghost { background: var(--panel-2); color: var(--text); border-color: var(--border); }
+    .btn-ghost:hover { border-color: rgba(255,255,255,.28); }
+    .btn-sm { padding: 6px 10px; font-size: 12px; }
+    .btn-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 14px; }
+    .presets { display: flex; gap: 6px; margin-top: 5px; }
+    .preset-chip {
+      font-size: 11px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: rgba(255,255,255,.07);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      cursor: pointer;
+    }
+    .preset-chip:hover { color: #fff; border-color: var(--accent); }
+    .toolbar { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 14px; flex-wrap: wrap; }
+    .toolbar input { max-width: 280px; }
+    .dealer-list { display: flex; flex-direction: column; gap: 14px; }
+    .dealer-item {
+      background: var(--panel-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+    .dealer-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .dealer-name { font-size: 16px; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .swatch { width: 12px; height: 12px; border-radius: 999px; display: inline-block; flex-shrink: 0; }
+    .tag { font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; text-transform: uppercase; }
+    .tag-active { background: rgba(34,197,94,.16); color: #4ade80; }
+    .tag-prospect { background: rgba(245,158,11,.16); color: #fbbf24; }
+    .tag-paused, .tag-churned { background: rgba(148,163,184,.16); color: #cbd5e1; }
+    .meta-line { margin-top: 6px; font-size: 12px; color: var(--muted); display: flex; gap: 12px; flex-wrap: wrap; }
+    .snippet-box {
+      margin-top: 12px;
+      background: #090d14;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #7dd3fc;
+      overflow-x: auto;
+      white-space: nowrap;
+    }
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      background: #16a34a;
+      color: #fff;
+      font-weight: 700;
+      font-size: 13px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      box-shadow: 0 12px 30px rgba(0,0,0,.4);
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity .2s, transform .2s;
+      pointer-events: none;
+      z-index: 9999;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+    .toast.err { background: var(--red); }
+    .hidden { display: none !important; }
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,.75); display: flex; align-items: center; justify-content: center; padding: 16px; z-index: 999;
+    }
+    .modal-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px; width: 100%; max-width: 640px; padding: 20px;
+    }
+    .modal-card textarea { min-height: 250px; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; margin-top: 10px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">LotReel <span class="pill">Dealer Admin</span></div>
+    <div id="hdr-actions" class="hidden" style="display:flex;gap:8px;align-items:center">
+      <button class="btn btn-ghost btn-sm" id="btn-refresh" type="button">Refresh</button>
+      <button class="btn btn-ghost btn-sm" id="btn-logout" type="button">Log out</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <!-- Login Gate -->
+    <div id="login-view" class="login-box">
+      <h1>LotReel Admin Login</h1>
+      <p>Enter your <code>ADMIN_API_KEY</code> once to manage dealers, portals, and live 1-line VDP website embeds. Saved only in this browser.</p>
+      <label for="inp-key">Admin API Key</label>
+      <input id="inp-key" type="password" placeholder="Paste ADMIN_API_KEY..." autocomplete="off">
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-login" type="button" style="width:100%">Unlock Admin Dashboard</button>
+      </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="app-view" class="grid hidden">
+      <!-- Left: Add / Edit Dealer Form -->
+      <div class="card">
+        <h2 id="form-title">Add New Dealer</h2>
+        <p class="sub">Fill this out and click Save — your 1-line VDP embed &amp; portal are live immediately.</p>
+        <form id="dealer-form">
+          <label for="f-name">Dealership Name *</label>
+          <input id="f-name" required placeholder="e.g. The Trading Post">
+
+          <div class="row2">
+            <div>
+              <label for="f-slug">Dealer Slug (auto)</label>
+              <input id="f-slug" placeholder="the-trading-post">
+            </div>
+            <div>
+              <label for="f-platform">Website Platform</label>
+              <select id="f-platform">
+                <option value="carsforsale">CarsForSale</option>
+                <option value="dealercenter">DealerCenter</option>
+                <option value="foxdealer">FoxDealer</option>
+                <option value="automanager">AutoManager</option>
+                <option value="dealercom">Dealer.com</option>
+                <option value="wordpress">WordPress</option>
+                <option value="generic" selected>Other / GTM</option>
+              </select>
+            </div>
+          </div>
+
+          <label for="f-website">Dealership Website URL</label>
+          <input id="f-website" placeholder="https://www.sanmarcostradingpost.com">
+
+          <div class="row3">
+            <div>
+              <label for="f-phone">Phone</label>
+              <input id="f-phone" placeholder="(737) 214-9437">
+            </div>
+            <div>
+              <label for="f-city">City</label>
+              <input id="f-city" placeholder="Ontario">
+            </div>
+            <div>
+              <label for="f-state">State</label>
+              <input id="f-state" maxlength="2" placeholder="CA">
+            </div>
+          </div>
+
+          <div class="row3">
+            <div>
+              <label for="f-status">Status</label>
+              <select id="f-status">
+                <option value="active">Active Client</option>
+                <option value="prospect">Prospect</option>
+                <option value="paused">Paused</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-tier">Plan</label>
+              <select id="f-tier">
+                <option value="starter">Starter</option>
+                <option value="pro">Pro</option>
+                <option value="group">Group</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-accent">Color</label>
+              <input id="f-accent" type="color" value="#0b6fb8" style="padding:3px;height:38px">
+            </div>
+          </div>
+
+          <hr style="border:0;border-top:1px solid var(--border);margin:16px 0 8px">
+          <div style="font-size:12px;font-weight:700;color:#38bdf8;text-transform:uppercase;letter-spacing:.04em">VDP Website Button (Updates Live Instantly)</div>
+
+          <div class="row2">
+            <div>
+              <label for="f-pos">Corner Position</label>
+              <select id="f-pos">
+                <option value="bottom-right">Bottom Right</option>
+                <option value="bottom-left">Bottom Left (dodges chat)</option>
+              </select>
+            </div>
+            <div>
+              <label for="f-offset">Bottom Offset (px)</label>
+              <input id="f-offset" type="number" min="8" max="240" value="20">
+              <div class="presets">
+                <button class="preset-chip" type="button" data-offset="20">Normal (20px)</button>
+                <button class="preset-chip" type="button" data-offset="88">Above Chat (88px)</button>
+              </div>
+            </div>
+          </div>
+
+          <label for="f-label">Button Text</label>
+          <input id="f-label" value="Watch Video" maxlength="40">
+
+          <div class="btn-row">
+            <button class="btn btn-primary" type="submit" id="btn-save" style="flex:1">Save Dealer &amp; Generate Embed</button>
+            <button class="btn btn-ghost" type="button" id="btn-reset">Clear</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Right: Organized Dealer Directory -->
+      <div class="card">
+        <div class="toolbar">
+          <div>
+            <h2 style="margin:0">Your Dealers (<span id="dealer-count">0</span>)</h2>
+            <p class="sub" style="margin:2px 0 0">Changes to corner, offset, or button text go live on their site within 60 seconds — no reinstall needed.</p>
+          </div>
+          <input id="search-box" placeholder="Search dealers...">
+        </div>
+        <div id="dealer-list" class="dealer-list"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Copy Modal (Email / VPS YAML) -->
+  <div id="copy-modal" class="modal-bg hidden">
+    <div class="modal-card">
+      <div style="display:flex;justify-content:space-between;align-items:center">
+        <h3 id="modal-title" style="margin:0;font-size:16px">Install Instructions</h3>
+        <button class="btn btn-ghost btn-sm" id="modal-close" type="button">Close</button>
+      </div>
+      <textarea id="modal-text" readonly></textarea>
+      <div class="btn-row">
+        <button class="btn btn-primary" id="modal-copy" type="button">Copy to Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast">Copied!</div>
+
+  <script>
+    (function () {
+      var API = "https://api.lotreel.co";
+      var STORAGE_KEY = "lotreel_admin_key";
+      var allDealers = [];
+      var slugManuallyEdited = false;
+
+      var $ = function (id) { return document.getElementById(id); };
+
+      function toast(msg, isErr) {
+        var t = $("toast");
+        t.textContent = msg;
+        t.className = "toast show" + (isErr ? " err" : "");
+        clearTimeout(t._tm);
+        t._tm = setTimeout(function () { t.className = "toast"; }, 2600);
+      }
+
+      function slugify(s) {
+        return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+      }
+
+      function getKey() { return localStorage.getItem(STORAGE_KEY) || ""; }
+
+      async function apiFetch(path, opts) {
+        opts = opts || {};
+        var headers = Object.assign({ "Authorization": "Bearer " + getKey() }, opts.headers || {});
+        if (opts.body) headers["Content-Type"] = "application/json";
+        var res = await fetch(API + path, {
+          method: opts.method || "GET",
+          headers: headers,
+          body: opts.body ? JSON.stringify(opts.body) : undefined
+        });
+        if (res.status === 401) throw new Error("UNAUTHORIZED");
+        var data = await res.json();
+        if (!res.ok) throw new Error(data.error || ("HTTP " + res.status));
+        return data;
+      }
+
+      async function loadDealers() {
+        try {
+          var data = await apiFetch("/admin/dealers");
+          allDealers = data.dealers || [];
+          $("login-view").classList.add("hidden");
+          $("app-view").classList.remove("hidden");
+          $("hdr-actions").classList.remove("hidden");
+          renderList();
+        } catch (err) {
+          if (err.message === "UNAUTHORIZED") {
+            localStorage.removeItem(STORAGE_KEY);
+            $("login-view").classList.remove("hidden");
+            $("app-view").classList.add("hidden");
+            $("hdr-actions").classList.add("hidden");
+            toast("Invalid Admin API Key", true);
+          } else {
+            toast(err.message, true);
+          }
+        }
+      }
+
+      function buildInstallEmail(d) {
+        var platMap = {
+          carsforsale: "CarsForSale support (or your Dealer Dashboard)",
+          dealercenter: "DealerCenter website support (or Google Tag Manager)",
+          foxdealer: "your Fox Dealer rep (or Google Tag Manager)",
+          automanager: "WebManager -> Website Settings -> Custom Footer Scripts",
+          dealercom: "your Dealer.com rep (or Google Tag Manager)",
+          wordpress: "WordPress footer (WPCode / footer.php before </body>)",
+          generic: "your website footer (before </body>) or Google Tag Manager (All Pages)"
+        };
+        var where = platMap[d.website_platform] || platMap.generic;
+        return (
+          "Subject: Quick 1-line script to enable walkaround videos on " + d.name + " website\n\n" +
+          "Hi team,\n\n" +
+          "Could you please add the following 1-line script via " + where + " so our LotReel vehicle walkaround videos show automatically on our vehicle detail pages?\n\n" +
+          d.embed_snippet + "\n\n" +
+          "It loads asynchronously, won't affect page speed or site styling, and automatically hides videos as soon as a car is sold.\n\n" +
+          "Thank you!"
+        );
+      }
+
+      function buildVpsYaml(d) {
+        var site = (d.website || "https://exampledealer.com").replace(/\/$/, "");
+        var plat = d.website_platform === "carsforsale" ? "carsforsale" : "sitemap";
+        var inv = plat === "carsforsale" ? site + "/cars-for-sale" : site + "/inventory";
+        return (
+          "# Save on VPS at /opt/lotreel/lotreel-pipeline/dealers/" + d.slug + "/dealer.yaml\n" +
+          "slug: " + d.slug + "\n" +
+          "name: " + d.name + "\n" +
+          "status: " + (d.status === "active" ? "client" : d.status) + "\n" +
+          "plan_tier: " + d.plan_tier + "\n" +
+          "setup_fee_waived: true\n" +
+          "contact:\n" +
+          "  owner_name: ''\n" +
+          "  email: '" + (d.email || "") + "'\n" +
+          "  phone: '" + (d.phone || "") + "'\n" +
+          "  address: ''\n" +
+          "  city: " + (d.city || "") + "\n" +
+          "  state: " + (d.state || "CA") + "\n" +
+          "branding:\n" +
+          "  accent_color: '" + d.accent_color + "'\n" +
+          "  slug_suffix: " + d.slug.split("-")[0] + "\n" +
+          "  logo: null\n" +
+          "voices:\n" +
+          "  rule: alternate\n" +
+          "  pool:\n" +
+          "  - eric\n" +
+          "  - jessica\n" +
+          "scrape:\n" +
+          "  platform: " + plat + "\n" +
+          "  inventory_url: " + inv + "\n" +
+          "  sitemap_url: " + site + "/sitemap.xml\n" +
+          "  max_pages: 15\n" +
+          "  delay_sec: 0.7\n" +
+          "  min_photos: 12\n" +
+          "  sold_after_missing_scans: 2\n"
+        );
+      }
+
+      function openModal(title, text) {
+        $("modal-title").textContent = title;
+        $("modal-text").value = text;
+        $("copy-modal").classList.remove("hidden");
+      }
+
+      function fillForm(d) {
+        $("form-title").textContent = "Edit: " + d.name;
+        $("f-name").value = d.name || "";
+        $("f-slug").value = d.slug || "";
+        slugManuallyEdited = true;
+        $("f-platform").value = d.website_platform || "generic";
+        $("f-website").value = d.website || "";
+        $("f-phone").value = d.phone || "";
+        $("f-city").value = d.city || "";
+        $("f-state").value = d.state || "";
+        $("f-status").value = d.status || "active";
+        $("f-tier").value = d.plan_tier || "starter";
+        $("f-accent").value = d.accent_color || "#0b6fb8";
+        $("f-pos").value = d.embed_position || "bottom-right";
+        $("f-offset").value = d.embed_offset || 20;
+        $("f-label").value = d.embed_label || "Watch Video";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function resetForm() {
+        $("dealer-form").reset();
+        $("form-title").textContent = "Add New Dealer";
+        $("f-accent").value = "#0b6fb8";
+        $("f-offset").value = 20;
+        $("f-label").value = "Watch Video";
+        slugManuallyEdited = false;
+      }
+
+      function copyText(str, msg) {
+        navigator.clipboard.writeText(str).then(function () {
+          toast(msg || "Copied!");
+        }).catch(function () {
+          openModal("Copy Manually", str);
+        });
+      }
+
+      function esc(s) {
+        return String(s || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+      }
+
+      function renderList() {
+        var q = ($("search-box").value || "").trim().toLowerCase();
+        var filtered = allDealers.filter(function (d) {
+          if (!q) return true;
+          return (d.name + " " + d.slug + " " + d.city + " " + d.website_platform).toLowerCase().includes(q);
+        });
+        $("dealer-count").textContent = String(filtered.length);
+        var root = $("dealer-list");
+        if (!filtered.length) {
+          root.innerHTML = '<p style="color:var(--muted);font-size:14px">No dealers yet — add your first dealer on the left!</p>';
+          return;
+        }
+        root.innerHTML = filtered.map(function (d) {
+          return (
+            '<div class="dealer-item">' +
+              '<div class="dealer-top">' +
+                '<div>' +
+                  '<div class="dealer-name">' +
+                    '<span class="swatch" style="background:' + esc(d.accent_color) + '"></span>' +
+                    esc(d.name) +
+                    ' <span class="tag tag-' + esc(d.status) + '">' + esc(d.status) + '</span>' +
+                  '</div>' +
+                  '<div class="meta-line">' +
+                    '<span>Slug: <strong>' + esc(d.slug) + '</strong></span>' +
+                    '<span>Platform: <strong>' + esc(d.website_platform) + '</strong></span>' +
+                    '<span>Videos: <strong>' + d.active_vehicles + ' active</strong></span>' +
+                    '<span>30d Plays: <strong>' + d.plays_30d + '</strong></span>' +
+                    '<span>Button: <strong>' + esc(d.embed_position) + ' (' + d.embed_offset + 'px)</strong></span>' +
+                  '</div>' +
+                '</div>' +
+                '<button class="btn btn-ghost btn-sm" data-act="edit" data-slug="' + esc(d.slug) + '" type="button">Edit</button>' +
+              '</div>' +
+              '<div class="snippet-box">' + esc(d.embed_snippet) + '</div>' +
+              '<div class="btn-row" style="margin-top:10px">' +
+                '<button class="btn btn-primary btn-sm" data-act="copy-snippet" data-slug="' + esc(d.slug) + '" type="button">Copy 1-Line Embed</button>' +
+                '<button class="btn btn-ghost btn-sm" data-act="email" data-slug="' + esc(d.slug) + '" type="button">Install Email</button>' +
+                '<a class="btn btn-ghost btn-sm" href="' + esc(d.portal_url) + '" target="_blank" rel="noopener">Open Portal</a>' +
+                '<button class="btn btn-ghost btn-sm" data-act="copy-portal" data-slug="' + esc(d.slug) + '" type="button">Copy Portal Link</button>' +
+                '<button class="btn btn-ghost btn-sm" data-act="yaml" data-slug="' + esc(d.slug) + '" type="button">VPS Config</button>' +
+              '</div>' +
+            '</div>'
+          );
+        }).join("");
+      }
+
+      $("dealer-list").addEventListener("click", function (e) {
+        var btn = e.target.closest("button[data-act]");
+        if (!btn) return;
+        var slug = btn.getAttribute("data-slug");
+        var act = btn.getAttribute("data-act");
+        var d = allDealers.find(function (x) { return x.slug === slug; });
+        if (!d) return;
+        if (act === "edit") fillForm(d);
+        if (act === "copy-snippet") copyText(d.embed_snippet, "1-Line Embed Script Copied!");
+        if (act === "copy-portal") copyText(d.portal_url, "Portal Link Copied!");
+        if (act === "email") openModal("Send to " + d.name + " / Website Support", buildInstallEmail(d));
+        if (act === "yaml") openModal("VPS dealer.yaml for " + d.name, buildVpsYaml(d));
+      });
+
+      $("f-name").addEventListener("input", function () {
+        if (!slugManuallyEdited) $("f-slug").value = slugify($("f-name").value);
+      });
+      $("f-slug").addEventListener("input", function () { slugManuallyEdited = true; });
+      $("search-box").addEventListener("input", renderList);
+      $("btn-reset").addEventListener("click", resetForm);
+      $("btn-refresh").addEventListener("click", loadDealers);
+      $("btn-logout").addEventListener("click", function () {
+        localStorage.removeItem(STORAGE_KEY);
+        location.reload();
+      });
+
+      document.querySelectorAll(".preset-chip").forEach(function (el) {
+        el.addEventListener("click", function () {
+          $("f-offset").value = el.getAttribute("data-offset");
+        });
+      });
+
+      $("modal-close").addEventListener("click", function () { $("copy-modal").classList.add("hidden"); });
+      $("copy-modal").addEventListener("click", function (e) {
+        if (e.target === $("copy-modal")) $("copy-modal").classList.add("hidden");
+      });
+      $("modal-copy").addEventListener("click", function () {
+        copyText($("modal-text").value, "Copied to clipboard!");
+      });
+
+      $("dealer-form").addEventListener("submit", async function (e) {
+        e.preventDefault();
+        var btn = $("btn-save");
+        btn.disabled = true;
+        btn.textContent = "Saving...";
+        try {
+          var payload = {
+            name: $("f-name").value.trim(),
+            slug: $("f-slug").value.trim(),
+            website_platform: $("f-platform").value,
+            website: $("f-website").value.trim(),
+            phone: $("f-phone").value.trim(),
+            city: $("f-city").value.trim(),
+            state: $("f-state").value.trim().toUpperCase(),
+            status: $("f-status").value,
+            plan_tier: $("f-tier").value,
+            accent_color: $("f-accent").value,
+            embed_position: $("f-pos").value,
+            embed_offset: parseInt($("f-offset").value, 10) || 20,
+            embed_label: $("f-label").value.trim() || "Watch Video"
+          };
+          var res = await apiFetch("/admin/dealers", { method: "POST", body: payload });
+          toast("Saved " + res.dealer.name + "! Embed is live.");
+          resetForm();
+          await loadDealers();
+        } catch (err) {
+          toast("Save failed: " + err.message, true);
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Save Dealer & Generate Embed";
+        }
+      });
+
+      $("btn-login").addEventListener("click", function () {
+        var k = $("inp-key").value.trim();
+        if (!k) return toast("Paste your Admin API Key first", true);
+        localStorage.setItem(STORAGE_KEY, k);
+        loadDealers();
+      });
+      $("inp-key").addEventListener("keydown", function (e) {
+        if (e.key === "Enter") $("btn-login").click();
+      });
+
+      if (getKey()) loadDealers();
+    })();
+  </script>
+</body>
+</html>
