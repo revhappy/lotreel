@@ -472,7 +472,7 @@
           </li>
           <li>
             <h3>You post them</h3>
-            <p>Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and on Pro and Group we re-render an ad when its price changes.</p>
+            <p>Reels, TikTok, Shorts, Marketplace, your VDPs and YouTube. New arrivals keep getting ads, and we re-render an ad automatically when its price changes.</p>
           </li>
         </ol>
       </div>
@@ -543,58 +543,72 @@
         <div class="pricing-head">
           <div>
             <h2 id="pricing-title">Pricing</h2>
-            <p>Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots. Month to month, no contract.</p>
+            <p>Every plan includes the full feature set—priced purely by active lot size. Before you sign, we show you ads built from your own cars so you know exactly what you’re getting. No free pilots.</p>
+          </div>
+          <div class="billing" role="group" aria-label="Billing cycle">
+            <input type="radio" name="billing" id="bill-monthly" value="monthly" checked>
+            <label for="bill-monthly">Monthly</label>
+            <input type="radio" name="billing" id="bill-annual" value="annual">
+            <label for="bill-annual">Annual</label>
           </div>
         </div>
 
         <div class="plans">
-          <article class="plan" aria-labelledby="plan-starter">
-            <h3 class="plan-name" id="plan-starter">Starter</h3>
+          <article class="plan" aria-labelledby="plan-standard">
+            <h3 class="plan-name" id="plan-standard">Standard</h3>
             <div class="plan-price">
-              <p class="intro-tag">Introductory offer</p>
-              <p class="amount"><s class="was"><span class="sr">Regular price </span>$299</s> $189<small>/month</small></p>
-              <p class="then">Month to month, no contract</p>
+              <p class="amount" data-price-monthly="$249<small>/month</small>" data-price-annual="$189<small>/month</small>">$249<small>/month</small></p>
+              <p class="then" data-note-monthly="Month to month, or $189/mo billed annually ($2,268/yr)" data-note-annual="Billed annually ($2,268/yr) — save $720/yr">Month to month, or $189/mo billed annually ($2,268/yr)</p>
             </div>
-            <p class="plan-limit">Up to 50 cars with live ads</p>
+            <p class="plan-limit">Up to 30 active cars</p>
             <ul class="plan-list">
-              <li>Vertical 9:16 and horizontal 16:9</li>
-              <li>Voiceover, captions, on-screen price, miles and features</li>
-              <li>New listings added automatically</li>
-              <li>English and Spanish voiceovers and captions available</li>
+              <li>Vertical 9:16 and horizontal 16:9 videos (English + Spanish)</li>
+              <li>Branded dealer portal &amp; VDP website embed</li>
+              <li>Automatic new-arrival ads &amp; price-change updates</li>
+              <li>Social auto-posting across your channels</li>
             </ul>
             <p class="plan-cta">
-              <a class="btn" href="https://buy.stripe.com/eVq28q0Az7sR20rfOc0RG00">Start Starter</a>
+              <a class="btn"
+                 data-cta-monthly="https://buy.stripe.com/dRm8wOdnl14tbB1atS0RG02"
+                 data-cta-annual="https://buy.stripe.com/14AeVcab9bJ75cDatS0RG03"
+                 data-label-monthly="Start Standard"
+                 data-label-annual="Start Standard (Annual)"
+                 href="https://buy.stripe.com/dRm8wOdnl14tbB1atS0RG02">Start Standard</a>
             </p>
           </article>
 
           <article class="plan" aria-labelledby="plan-pro">
             <h3 class="plan-name" id="plan-pro">Pro</h3>
             <div class="plan-price">
-              <p class="intro-tag">Introductory offer</p>
-              <p class="amount"><s class="was"><span class="sr">Regular price </span>$599</s> $379<small>/month</small></p>
-              <p class="then">Month to month, no contract</p>
+              <p class="amount" data-price-monthly="$449<small>/month</small>" data-price-annual="$379<small>/month</small>">$449<small>/month</small></p>
+              <p class="then" data-note-monthly="Month to month, or $379/mo billed annually ($4,548/yr)" data-note-annual="Billed annually ($4,548/yr) — save $840/yr">Month to month, or $379/mo billed annually ($4,548/yr)</p>
             </div>
-            <p class="plan-limit">Up to 150 cars with live ads</p>
+            <p class="plan-limit">Up to 100 active cars</p>
             <ul class="plan-list">
-              <li>Everything in Starter</li>
-              <li>Automatic re-renders when a price changes</li>
+              <li>All Standard features included</li>
+              <li>English + Spanish videos, branded portal, VDP embed, price-change updates &amp; social auto-posting</li>
             </ul>
             <p class="plan-cta">
-              <a class="btn" href="https://buy.stripe.com/9B6aEW975bJ7gVl6dC0RG01">Start Pro</a>
+              <a class="btn"
+                 data-cta-monthly="https://buy.stripe.com/5kQ28qfvt00peNdcC00RG04"
+                 data-cta-annual="https://buy.stripe.com/3cIaEWbfdfZn0Wn31q0RG05"
+                 data-label-monthly="Start Pro"
+                 data-label-annual="Start Pro (Annual)"
+                 href="https://buy.stripe.com/5kQ28qfvt00peNdcC00RG04">Start Pro</a>
             </p>
           </article>
 
           <article class="plan" aria-labelledby="plan-group">
             <h3 class="plan-name" id="plan-group">Group</h3>
             <div class="plan-price">
-              <p class="amount amount-call">Contact us for pricing</p>
-              <p class="then">Priced per rooftop</p>
+              <p class="amount">$699+<small>/month</small></p>
+              <p class="then">Custom pricing for larger lots &amp; groups</p>
             </div>
-            <p class="plan-limit">Used inventory across rooftops</p>
+            <p class="plan-limit">100+ active cars / multi-lot</p>
             <ul class="plan-list">
-              <li>Everything in Pro</li>
+              <li>All Standard features included</li>
               <li>Multiple rooftops, each with its own branding</li>
-              <li>Custom pricing for larger groups</li>
+              <li>Custom volume pricing for larger dealer groups</li>
             </ul>
             <div class="plan-cta">
               <p><a class="btn" href="mailto:info@lotreel.co?subject=LotReel%20Group%20plan">Contact us</a></p>
@@ -603,7 +617,7 @@
           </article>
         </div>
 
-        <p class="fine">Introductory pricing. Month to month, no contract. Billed monthly by card. No setup fee. No free trial. Cancel any time by email before your next billing date.</p>
+        <p class="fine">Month to month with no contract, or save with annual billing. Billed by card. No setup fee. No free trial. Cancel any time by email before your next billing date.</p>
       </div>
     </section>
 
@@ -641,6 +655,25 @@
         iframe.referrerPolicy = "strict-origin-when-cross-origin";
         frame.innerHTML = "";
         frame.appendChild(iframe);
+      });
+
+      var billingInputs = document.querySelectorAll('input[name="billing"]');
+      function syncBilling(mode) {
+        document.querySelectorAll("[data-price-monthly]").forEach(function (el) {
+          el.innerHTML = el.getAttribute("data-price-" + mode);
+        });
+        document.querySelectorAll("[data-note-monthly]").forEach(function (el) {
+          el.textContent = el.getAttribute("data-note-" + mode);
+        });
+        document.querySelectorAll("[data-cta-monthly]").forEach(function (el) {
+          el.href = el.getAttribute("data-cta-" + mode);
+          el.textContent = el.getAttribute("data-label-" + mode);
+        });
+      }
+      billingInputs.forEach(function (input) {
+        input.addEventListener("change", function () {
+          if (input.checked) syncBilling(input.value);
+        });
       });
     })();
   </script>
