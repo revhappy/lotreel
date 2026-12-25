@@ -162,7 +162,7 @@
 
     var host = document.createElement("div");
     host.id = "lotreel-vdp-host";
-    host.style.cssText = "all:initial;position:fixed;z-index:2147483000;";
+    host.style.cssText = "all:initial;position:fixed;z-index:2147483000;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif !important;";
     var shadow = host.attachShadow({ mode: "open" });
 
     var accent = data.accent_color || "#0b6fb8";
@@ -174,7 +174,8 @@
 
     var style = document.createElement("style");
     style.textContent =
-      ":host{all:initial;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;}" +
+      ":host{all:initial;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif !important;}" +
+      ".lr-modal,.lr-modal *,.lr-title,.lr-price,.lr-cta,.lr-close,.lr-pill,.lr-pill *,.lr-lbl,.lr-sub{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif !important;}" +
       ".lr-pill{" +
         "position:fixed;bottom:" + effOffset + "px;" + sideCss + "z-index:2147483000;" +
         "display:flex;align-items:center;gap:10px;padding:7px 14px 7px 7px;" +

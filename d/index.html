@@ -108,7 +108,7 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
   box-shadow:0 1px 2px rgba(30,33,36,.06);
 }
 .card-media{position:relative;background:#0d0f11;aspect-ratio:16/9;overflow:hidden}
-.card-media.portrait{aspect-ratio:9/16;max-height:380px;margin-inline:auto;width:100%}
+.card-media.portrait{aspect-ratio:9/16;height:380px;width:auto;max-width:100%;margin-inline:auto}
 .card-media video{width:100%;height:100%;object-fit:contain;background:#000;display:block}
 .aspect-switch{
   position:absolute;top:.55rem;right:.55rem;display:inline-flex;
@@ -382,6 +382,12 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
     document.getElementById("countSold").textContent = soldCount;
   }
 
+  function previewSrc(url, aspect) {
+    if (!url) return url;
+    var base = String(url).split("#")[0];
+    return aspect === "9x16" ? base + "#t=0.1" : base;
+  }
+
   function renderVehicles() {
     var q = state.q.trim().toLowerCase();
     var filtered = state.vehicles.filter(function (v) {
@@ -414,8 +420,8 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
         '<article class="card" data-idx="' + idx + '" data-vin="' + esc(v.vin) + '" data-aspect="' + defaultAspect + '">' +
           '<div class="card-media' + (defaultAspect === "9x16" ? " portrait" : "") + '">' +
             (v.status !== "active" ? '<span class="sold-badge">Sold</span>' : "") +
-            '<video controls playsinline preload="metadata"' + (v.r2_poster_url ? ' poster="' + esc(v.r2_poster_url) + '"' : "") + '>' +
-              '<source src="' + esc(src) + '" type="video/mp4">' +
+            '<video controls playsinline preload="metadata"' + (defaultAspect !== "9x16" && v.r2_poster_url ? ' poster="' + esc(v.r2_poster_url) + '"' : "") + '>' +
+              '<source src="' + esc(previewSrc(src, defaultAspect)) + '" type="video/mp4">' +
             "</video>" +
             (has9 && has16
               ? '<div class="aspect-switch">' +
@@ -465,7 +471,10 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
           mediaBox.classList.toggle("portrait", asp === "9x16");
           card.querySelectorAll("[data-set-aspect]").forEach(function (b) { b.classList.toggle("active", b === btn); });
           video.pause();
-          video.querySelector("source").src = nextUrl;
+          if (asp === "9x16") video.removeAttribute("poster");
+          else if (vehicle.r2_poster_url) video.setAttribute("poster", vehicle.r2_poster_url);
+          else video.removeAttribute("poster");
+          video.querySelector("source").src = previewSrc(nextUrl, asp);
           video.load();
           dlLink.href = nextUrl;
           dlLink.setAttribute("download", (vehicle.car_key || vehicle.vin || "video") + "_" + asp + ".mp4");
@@ -514,11 +523,17 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
 
   document.getElementById("btnCopyRepEmail").addEventListener("click", function () {
     if (!state.dealer) return;
+    var repBtn = this;
     var emailBody =
       "Hi team,\n\nPlease add this 1-line LotReel video script to our website VDP pages (header/footer or Google Tag Manager):\n\n" +
       state.dealer.embed_snippet +
-      "\n\nIt automatically displays our vehicle walkaround videos on matching VIN pages and hides them once sold. Please CC info@lotreel.co if you have any questions.\n\nThanks!";
+      "\n\nEvery vehicle listing with a LotReel video automatically shows a Watch Video button and stays synced with our inventory. Please CC info@lotreel.co if you have any questions.\n\nThanks!";
     copyText(emailBody, "Website rep email copied!");
+    repBtn.textContent = "Copied!";
+    clearTimeout(repBtn._copiedTimer);
+    repBtn._copiedTimer = setTimeout(function () {
+      repBtn.textContent = "Copy Email for Website Rep";
+    }, 2500);
   });
 
   var PLATFORMS = [
