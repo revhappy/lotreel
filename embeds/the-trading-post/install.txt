@@ -3,7 +3,7 @@ Platform: CarsForSale.com Support / Dealer Dashboard
 ============================================================
 
 1-LINE EMBED CODE (paste before </body> or in Google Tag Manager):
-<script src="https://lotreel.co/embeds/the-trading-post/embed.js" async></script>
+<script src="https://lotreel.co/embed.js" data-dealer="the-trading-post" async></script>
 
 INSTALL NOTES:
 Email CarsForSale support (or submit a ticket in your Dealer Dashboard) asking them to paste this 1 line into your website footer (or Google Tag Manager container). It takes them ~2 minutes and automatically shows a floating 'Watch Video' button on every vehicle detail page that has a LotReel video — and disappears automatically when a car sells.
@@ -17,7 +17,7 @@ Hi team,
 
 Could you please add the following 1-line script to our website footer (or our Google Tag Manager container on All Pages) so our vehicle walkaround videos appear automatically on our inventory detail pages?
 
-<script src="https://lotreel.co/embeds/the-trading-post/embed.js" async></script>
+<script src="https://lotreel.co/embed.js" data-dealer="the-trading-post" async></script>
 
 It loads asynchronously, won't affect page speed or styling, and automatically removes videos when a vehicle is sold.
 

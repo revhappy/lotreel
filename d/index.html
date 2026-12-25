@@ -78,6 +78,12 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
 }
 .code-box code{flex:1;white-space:nowrap}
 .panel-note{font-size:.85rem;color:var(--graphite);margin-top:.6rem}
+.step + .step{border-top:1px solid var(--hairline);margin-top:1.1rem;padding-top:1.1rem}
+.step-actions{display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.7rem}
+.social-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:.65rem;margin-top:.7rem}
+.social-item{border:1px solid var(--hairline);border-radius:7px;padding:.75rem;display:flex;flex-direction:column;align-items:flex-start;gap:.45rem;background:var(--floor)}
+.social-item .btn{width:100%}
+.social-item .hint{font-size:.76rem;color:var(--graphite);line-height:1.35}
 
 .toolbar{
   display:flex;align-items:center;justify-content:space-between;gap:.75rem;
@@ -161,7 +167,7 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
       </div>
       <div class="header-actions" id="headerActions" style="display:none">
         <button class="btn btn-ghost btn-sm" id="btnEmbedToggle" type="button">Website VDP Embed</button>
-        <a class="btn btn-chip btn-sm" id="btnSocialConnect" href="#social" target="_blank" rel="noopener">Connect Socials</a>
+        <button class="btn btn-chip btn-sm" id="btnSocialConnect" type="button">Connect Socials</button>
       </div>
     </div>
   </header>
@@ -179,16 +185,24 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
       <div class="kpis" id="kpiRow"></div>
 
       <div class="panel" id="embedPanel">
-        <h2>Add LotReel Videos to Your Website (1 Line of Code)</h2>
-        <p class="panel-note">Paste this single line into your website header/footer (or Google Tag Manager), or forward it to your website provider. Videos appear automatically on every matching VDP and disappear when a car sells.</p>
-        <div class="code-box">
-          <code id="embedSnippet"></code>
-          <button class="btn btn-chip btn-sm" id="btnCopyEmbed" type="button">Copy Code</button>
+        <div class="step" id="stepEmbed">
+          <h2>Step 1: Add videos to your website</h2>
+          <p class="panel-note">Paste once before <code>&lt;/body&gt;</code> on your site. It works with DealerOn, Dealer.com, DealerCenter, WordPress, or any custom site, or forward it to your web provider.</p>
+          <div class="code-box">
+            <code id="embedSnippet"></code>
+            <button class="btn btn-chip btn-sm" id="btnCopyEmbed" type="button">Copy Embed Code</button>
+          </div>
+          <div class="step-actions">
+            <a class="btn btn-ghost btn-sm" id="btnPreviewEmbed" href="#" target="_blank" rel="noopener">Preview Live Embed</a>
+            <button class="btn btn-ghost btn-sm" id="btnCopyRepEmail" type="button">Copy Email for Website Rep</button>
+          </div>
         </div>
-        <p class="panel-note">
-          Need your website rep to install it?
-          <button class="btn btn-ghost btn-sm" id="btnCopyRepEmail" type="button" style="margin-left:.35rem">Copy Email for Website Rep</button>
-        </p>
+        <div class="step" id="stepSocial">
+          <h2>Step 2: Connect social auto-posting</h2>
+          <p class="panel-note">Tap a button and sign in. LotReel never sees your password. The sign-in screen may say &ldquo;Post for Me&rdquo;, our publishing partner.</p>
+          <div class="social-grid" id="socialGrid"></div>
+          <p class="panel-note" id="socialNote" role="status"></p>
+        </div>
       </div>
     </section>
 
@@ -351,21 +365,7 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
     document.getElementById("heroSection").style.display = "block";
     document.getElementById("toolbarSection").style.display = "flex";
 
-    var socialBtn = document.getElementById("btnSocialConnect");
-    if (d.social_connect_url) {
-      socialBtn.href = d.social_connect_url;
-    } else {
-      socialBtn.href = "mailto:info@lotreel.co?subject=" + encodeURIComponent("Connect Social Accounts — " + d.name);
-    }
-
-    var statusEl = document.getElementById("socialStatus");
-    if (d.connected_platforms && d.connected_platforms.length) {
-      statusEl.innerHTML = d.connected_platforms.map(function (p) {
-        return '<span class="badge badge-ok">Auto-post: ' + esc(p.toUpperCase()) + "</span>";
-      }).join("");
-    } else {
-      statusEl.innerHTML = '<span class="badge">Auto-posting not connected yet</span>';
-    }
+    renderSocial();
 
     document.getElementById("kpiRow").innerHTML = [
       { v: activeCount, l: "Active Videos Live" },
@@ -509,7 +509,7 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
   });
 
   document.getElementById("btnCopyEmbed").addEventListener("click", function () {
-    if (state.dealer) copyText(state.dealer.embed_snippet, "VDP embed code copied!");
+    if (state.dealer) copyText(state.dealer.embed_snippet, "Copied!");
   });
 
   document.getElementById("btnCopyRepEmail").addEventListener("click", function () {
@@ -520,6 +520,155 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
       "\n\nIt automatically displays our vehicle walkaround videos on matching VIN pages and hides them once sold. Please CC info@lotreel.co if you have any questions.\n\nThanks!";
     copyText(emailBody, "Website rep email copied!");
   });
+
+  var PLATFORMS = [
+    { id: "facebook", name: "Facebook", hint: "Select only your dealership's Page." },
+    { id: "instagram", name: "Instagram", hint: "Needs a Business or Creator account." },
+    { id: "youtube", name: "YouTube", hint: "Choose your dealership's channel." },
+    { id: "tiktok", name: "TikTok", hint: "Sign in with your dealership's account." }
+  ];
+  var RETURN_KEY = "lotreel_portal_return";
+  var social = null;
+  var watchUntil = 0;
+  var lastStatusAt = 0;
+
+  function platformName(id) {
+    var hit = PLATFORMS.filter(function (p) { return p.id === id; })[0];
+    return hit ? hit.name : "Social";
+  }
+
+  function renderSocial() {
+    var d = state.dealer;
+    var connected = (social && social.connected_platforms) || d.connected_platforms || [];
+    var pending = (social && social.needs_selection) || [];
+    var autoOn = social ? social.auto_post_enabled : d.auto_post_enabled;
+
+    document.getElementById("socialStatus").innerHTML = connected.length
+      ? connected.map(function (p) {
+          return '<span class="badge badge-ok">' + (autoOn ? "Auto-post: " : "Connected: ") + esc(platformName(p)) + "</span>";
+        }).join("")
+      : '<span class="badge">Auto-posting not connected yet</span>';
+
+    document.getElementById("socialGrid").innerHTML = PLATFORMS.map(function (p) {
+      var on = connected.indexOf(p.id) !== -1;
+      var waiting = pending.indexOf(p.id) !== -1;
+      var acct = ((social && social.accounts) || []).filter(function (a) { return a.platform === p.id && a.selected; })[0];
+      var badge = on
+        ? '<span class="badge badge-ok">Connected' + (acct && acct.username ? ": " + esc(acct.username) : "") + "</span>"
+        : waiting
+          ? '<span class="badge">Signed in. We will confirm which account to use.</span>'
+          : '<span class="badge">Not connected</span>';
+      return '<div class="social-item">' + badge +
+        '<button type="button" class="btn btn-sm ' + (on || waiting ? "btn-ghost" : "btn-chip") + '" data-connect="' + p.id + '">' +
+        (on || waiting ? "Reconnect " : "Connect ") + p.name + "</button>" +
+        '<span class="hint">' + esc(p.hint) + "</span></div>";
+    }).join("");
+
+    document.getElementById("socialNote").textContent = !connected.length ? ""
+      : autoOn
+        ? "Auto-posting is on: up to " + ((social && social.drip_per_day) || d.drip_per_day || 1) + " video(s) a day."
+        : "Connected. Daily posting is not switched on yet; we turn it on with you.";
+  }
+
+  async function loadSocialStatus() {
+    if (IS_DEMO || !state.dealer) return;
+    lastStatusAt = Date.now();
+    try {
+      var res = await fetch(API_BASE + "/public/dealer/social-status?slug=" + encodeURIComponent(DEALER) + "&key=" + encodeURIComponent(TOKEN), { cache: "no-store" });
+      if (!res.ok) return;
+      social = await res.json();
+      renderSocial();
+    } catch (e) {}
+  }
+
+  async function connectPlatform(platform, btn) {
+    if (IS_DEMO) { showToast("Demo portal: sign-in is turned off here"); return; }
+    // Open the tab during the click so pop-up blockers allow it.
+    var tab = window.open("", "_blank");
+    btn.disabled = true;
+    try {
+      try { localStorage.setItem(RETURN_KEY, JSON.stringify({ d: DEALER, k: TOKEN, t: Date.now() })); } catch (e) {}
+      var res = await fetch(API_BASE + "/public/dealer/connect-social", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ slug: DEALER, key: TOKEN, platform: platform })
+      });
+      var data = await res.json();
+      if (!res.ok || !/^https:\/\//.test(data.url || "")) throw new Error("no url");
+      if (tab) {
+        tab.opener = null;
+        tab.location.href = data.url;
+        document.getElementById("socialNote").textContent = "Finish signing in to " + platformName(platform) + " in the new tab. This page updates by itself.";
+        watchUntil = Date.now() + 5 * 60 * 1000;
+      } else {
+        location.href = data.url;
+      }
+    } catch (e) {
+      if (tab) tab.close();
+      showToast("Could not start sign-in. Try again or call (949) 357-0289.");
+    }
+    btn.disabled = false;
+  }
+
+  function setPreviewLink() {
+    var link = document.getElementById("btnPreviewEmbed");
+    if (IS_DEMO) { link.style.display = "none"; return; }
+    var slug = encodeURIComponent(state.dealer.slug);
+    var car = state.vehicles.filter(function (v) { return v.status === "active" && v.vin && (v.r2_9x16_url || v.r2_16x9_url); })[0];
+    link.href = "/embeds/preview.html?dealer=" + slug + (car ? "&vin=" + encodeURIComponent(car.vin) : "");
+    if (!car) link.style.display = "none";
+    fetch("/embeds/" + slug + "/preview.html", { method: "HEAD" }).then(function (res) {
+      if (res.ok) { link.href = "/embeds/" + slug + "/preview.html"; link.style.display = ""; }
+    }).catch(function () {});
+  }
+
+  function openSetup(stepId) {
+    var panel = document.getElementById("embedPanel");
+    panel.classList.add("open");
+    document.getElementById(stepId).scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  function handleSignInReturn() {
+    var provider = params.get("connected") || params.get("provider");
+    if (!provider) return;
+    var failed = params.get("isSuccess") === "false";
+    if (failed) showToast(platformName(provider) + " sign-in did not finish. Please try again.");
+    else showToast(platformName(provider) + " sign-in complete");
+    var clean = new URL(location.href);
+    ["connected", "provider", "projectId", "isSuccess", "accountIds", "failedAccountIds", "error"].forEach(function (k) { clean.searchParams.delete(k); });
+    history.replaceState(null, "", clean.pathname + clean.search);
+  }
+
+  // Post for Me returns to /d/ without the dealer's private key; restore it from this browser.
+  function restoreAfterSignIn() {
+    if (DEALER || !(params.get("provider") || params.get("connected"))) return false;
+    try {
+      var saved = JSON.parse(localStorage.getItem(RETURN_KEY) || "null");
+      if (saved && saved.d && saved.k && Date.now() - saved.t < 60 * 60 * 1000) {
+        params.set("dealer", saved.d);
+        params.set("k", saved.k);
+        location.replace(location.pathname + "?" + params.toString());
+        return true;
+      }
+    } catch (e) {}
+    var ok = params.get("isSuccess") !== "false";
+    showError(ok ? "Sign-in complete" : "Sign-in did not finish",
+      ok ? "You can close this tab. Your LotReel portal will show the account as connected."
+         : "Open your LotReel portal link and tap the Connect button again.");
+    return true;
+  }
+
+  document.getElementById("socialGrid").addEventListener("click", function (e) {
+    var btn = e.target.closest("button[data-connect]");
+    if (btn) connectPlatform(btn.getAttribute("data-connect"), btn);
+  });
+  document.getElementById("btnSocialConnect").addEventListener("click", function () { openSetup("stepSocial"); });
+  window.addEventListener("focus", function () {
+    if (Date.now() - lastStatusAt > 3000) loadSocialStatus();
+  });
+  setInterval(function () {
+    if (Date.now() < watchUntil && !document.hidden) loadSocialStatus();
+  }, 6000);
 
   function showError(title, msg) {
     elContent.innerHTML = '<div class="error-box"><h2>' + esc(title) + "</h2><p>" + esc(msg) + "</p></div>";
@@ -533,8 +682,11 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
       state.vehicles = data.vehicles;
       renderHeaderAndKpis();
       renderVehicles();
+      setPreviewLink();
       return;
     }
+
+    if (restoreAfterSignIn()) return;
 
     if (!DEALER || !TOKEN) {
       showError("Dealer Portal Link Required", "Open this page using your private LotReel portal link, or add ?demo=1 to preview.");
@@ -553,6 +705,10 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
       state.vehicles = payload.vehicles || [];
       renderHeaderAndKpis();
       renderVehicles();
+      setPreviewLink();
+      await loadSocialStatus();
+      if (!((social || state.dealer).connected_platforms || []).length) document.getElementById("embedPanel").classList.add("open");
+      handleSignInReturn();
       track("page_view");
     } catch (err) {
       showError("Unable to Load Portal", "Please check your connection and refresh.");

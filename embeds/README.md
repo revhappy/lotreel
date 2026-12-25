@@ -10,7 +10,7 @@ Every paying dealer gets their own folder under `embeds/<dealer-slug>/` with:
 
 | Dealer | Slug | Platform | Position | 1-Line Embed Snippet | Live Preview |
 |---|---|---|---|---|---|
-| **The Trading Post** | `the-trading-post` | carsforsale | `bottom-right` (20px) | `<script src="https://lotreel.co/embeds/the-trading-post/embed.js" async></script>` | [Preview](https://lotreel.co/embeds/the-trading-post/preview.html) |
+| **The Trading Post** | `the-trading-post` | carsforsale | `bottom-right` (20px) | `<script src="https://lotreel.co/embed.js" data-dealer="the-trading-post" async></script>` | [Preview](https://lotreel.co/embeds/the-trading-post/preview.html) |
 
 ## Add a New Dealer Embed (1 command)
 
