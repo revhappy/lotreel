@@ -60,7 +60,7 @@ a{color:inherit}
 h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem);line-height:1.08;letter-spacing:-.025em}
 .sub{color:var(--graphite);font-size:.95rem;margin-top:.35rem}
 
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:.75rem;margin-top:1.25rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,240px));gap:.75rem;margin-top:1.25rem}
 .kpi{background:var(--card);border:1px solid var(--hairline);border-radius:7px;padding:.9rem 1rem}
 .kpi-val{font-size:1.75rem;font-weight:700;font-variant-numeric:tabular-nums;line-height:1.1}
 .kpi-lbl{font-size:.8rem;color:var(--graphite);margin-top:.25rem}
@@ -367,13 +367,11 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
 
     renderSocial();
 
-    document.getElementById("kpiRow").innerHTML = [
-      { v: activeCount, l: "Active Videos Live" },
-      { v: s.total_plays_30d || 0, l: "Video Plays (30d)" },
-      { v: s.vdp_plays_30d || 0, l: "Website VDP Plays (30d)" },
-      { v: s.share_plays_30d || 0, l: "Buyer Share Plays (30d)" },
-      { v: s.social_posts_30d || 0, l: "Social Auto-Posts (30d)" }
-    ].map(function (k) {
+    var kpis = [{ v: activeCount, l: "Active Videos Live" }];
+    if ((s.social_posts_30d || 0) > 0) {
+      kpis.push({ v: s.social_posts_30d, l: "Social Auto-Posts (30d)" });
+    }
+    document.getElementById("kpiRow").innerHTML = kpis.map(function (k) {
       return '<div class="kpi"><div class="kpi-val">' + esc(k.v) + '</div><div class="kpi-lbl">' + esc(k.l) + "</div></div>";
     }).join("");
 
@@ -440,10 +438,7 @@ h1{font-stretch:var(--wide);font-weight:660;font-size:clamp(1.6rem,3.5vw,2.4rem)
               (v.stock ? "Stock #" + esc(v.stock) + " &middot; " : "") +
               (v.vin ? "VIN " + esc(v.vin) : "") +
             "</div>" +
-            '<div class="badges">' +
-              '<span class="badge">' + esc(v.plays_30d || 0) + " plays (30d)</span>" +
-              socialBadges +
-            "</div>" +
+            (socialBadges ? '<div class="badges">' + socialBadges + "</div>" : "") +
             '<div class="actions">' +
               '<a class="btn btn-sm" data-action="download" href="' + esc(src) + '" download="' + esc((v.car_key || v.vin || "video") + "_" + defaultAspect + ".mp4") + '" target="_blank" rel="noopener">Download MP4</a>' +
               '<button class="btn btn-ghost btn-sm" data-action="copy-desc" type="button">Copy FB Text</button>' +
