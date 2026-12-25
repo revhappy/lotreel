@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&display=block" rel="stylesheet">
   <style>
 :root{--bg:#0b0d12;--bg-card:#161a23;--line:rgba(255,255,255,0.08);--line-strong:rgba(255,255,255,0.14);--text:#f3f5f8;--muted:#9aa3b2;--blue:#0b5cad;--blue-deep:#084a8c;--accent:#4aa3f0;--radius:14px;--shadow:0 18px 50px rgba(0,0,0,0.35);--font:"Inter",system-ui,-apple-system,sans-serif;--display:"Poppins","Inter",system-ui,sans-serif}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -45,14 +46,20 @@ h1{font-size:clamp(1.8rem,4.6vw,2.7rem)}
 .btn-ghost{background:transparent;color:var(--text);border:1px solid var(--line-strong);margin-left:.6rem}
 .btn-ghost:hover{background:rgba(255,255,255,.05)}
 footer{padding:1.6rem 0 2.4rem;color:var(--muted);font-size:.9rem;text-align:center}
+
+    /* New branding lockup */
+    .brand.lr-lockup { display: inline-flex; align-items: center; gap: 0.7rem; font-stretch: 100%; text-decoration: none; }
+    .lr-icon { height: 38px; width: auto; display: block; flex: none; }
+    .lr-text {
+      font-family: "Chakra Petch", "Archivo", sans-serif; font-weight: 600; font-size: 1.3rem;
+      letter-spacing: 0.10em; margin-right: -0.10em; line-height: 1; text-transform: uppercase;
+      color: #FFFFFF; position: relative; top: 1px;
+    }
 </style>
 </head>
 <body>
   <header class="site-header"><div class="wrap">
-    <a class="brand" href="https://lotreel.co/">
-      <span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none"><path d="M5.3 3.2 12.7 8 5.3 12.8V3.2Z" fill="#fff"/></svg></span>
-      LotReel
-    </a>
+    <a class="brand lr-lockup" href="https://lotreel.co/" aria-label="LotReel home"><svg class="lr-icon" viewBox="0 -5.75 92 97.75" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M 5.75 0 L 5.75 69.5 Q 5.75 86.25 22.5 86.25 L 92 86.25" fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="butt"/><path d="M 28 5.75 L 69.5 5.75 Q 86.25 5.75 86.25 22.5 L 86.25 64" fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="butt"/><circle cx="46" cy="46" r="17.5" fill="#FF4500"/></svg><span class="lr-text">LOTREEL</span></a>
   </div></header>
   <main class="wrap">
     <section class="hero">

@@ -10,6 +10,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600&display=block" rel="stylesheet">
   <style>
 :root{
   --bg:#141618;
@@ -67,7 +68,11 @@ h1{font-stretch:115%;font-size:clamp(1.3rem,4vw,1.75rem);line-height:1.15;letter
 .foot{margin-top:auto;padding-top:1.75rem;text-align:center;font-size:.78rem;color:var(--muted)}
 .foot a{color:var(--muted);text-decoration:none}
 .msg{text-align:center;padding:3rem 1rem;color:var(--muted)}
-  </style>
+  
+.foot .lr-powered{display:inline-flex;align-items:center;gap:.4rem;vertical-align:middle}
+.foot .lr-icon{height:18px;width:auto;display:block;flex:none}
+.foot .lr-text{font-family:"Chakra Petch","Archivo",sans-serif;font-weight:600;font-size:.85rem;letter-spacing:.10em;margin-right:-.10em;line-height:1;text-transform:uppercase;color:var(--ink);position:relative;top:1px}
+</style>
 </head>
 <body>
   <main class="shell" id="app">
@@ -170,7 +175,7 @@ h1{font-stretch:115%;font-size:clamp(1.3rem,4vw,1.75rem);line-height:1.15;letter
           (v.vdp_url ? '<a class="btn btn-secondary" id="btnVdp" href="' + esc(v.vdp_url) + '" target="_blank" rel="noopener">View Full Listing</a>' : "") +
         "</div>" +
       "</section>" +
-      '<footer class="foot">Video powered by <a href="https://lotreel.co" target="_blank" rel="noopener">LotReel</a></footer>';
+      '<footer class="foot">Video powered by <a class="lr-powered" href="https://lotreel.co" target="_blank" rel="noopener" aria-label="LotReel"><svg class="lr-icon" viewBox="0 -5.75 92 97.75" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M 5.75 0 L 5.75 69.5 Q 5.75 86.25 22.5 86.25 L 92 86.25" fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="butt"/><path d="M 28 5.75 L 69.5 5.75 Q 86.25 5.75 86.25 22.5 L 86.25 64" fill="none" stroke="#FFFFFF" stroke-width="11.5" stroke-linecap="butt"/><circle cx="46" cy="46" r="17.5" fill="#FF4500"/></svg><span class="lr-text">LOTREEL</span></a></footer>';
 
     var player = document.getElementById("player");
     var stage = document.getElementById("stage");
